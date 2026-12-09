@@ -24,7 +24,7 @@ const columns = [
       <img src="/img/thiradesk-lockup-reversed.svg" alt="Thiradesk" width="164" height="30" loading="lazy">
       <p>{SITE.tagline}</p>
       <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-      <p class="small">© {new Date().getFullYear()} Thiradesk</p>
+      <p class="small">© <span data-year>{new Date().getFullYear()}</span> Thiradesk</p>
     </div>
     {columns.map((c) => (
       <nav class="foot-col" aria-label={c.title}>

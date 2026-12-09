@@ -25,6 +25,10 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   }
 
+  // ---------- footer year ----------
+  // The build writes the year it was built; this keeps it current between deploys.
+  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
+
   // ---------- FAQ: one open at a time ----------
   // Current browsers do this from <details name="...">; this covers the ones that don't.
   if (!('name' in HTMLDetailsElement.prototype)) {
