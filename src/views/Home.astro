@@ -1,0 +1,158 @@
+---
+// The home page, in both languages: src/pages/index.astro and src/pages/el/index.astro.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Phone from '../components/Phone.astro';
+import RoomCard from '../components/RoomCard.astro';
+import Plans from '../components/Plans.astro';
+import Cta from '../components/Cta.astro';
+import Care from '../components/Care.astro';
+import { SITE, PLANS } from '../data/site.js';
+import { langOf, path, picker } from '../i18n.js';
+import gHome from '../assets/screens/g-home.png';
+import gRequests from '../assets/screens/g-requests.png';
+import aInbox from '../assets/screens/a-inbox.png';
+import villaScene from '../assets/scenes/path-to-chapel.jpg';
+import hotelScene from '../assets/scenes/hotel-beach.jpg';
+
+const lang = langOf(Astro.url);
+const L = picker(lang);
+const to = (p: string) => path(lang, p);
+const schema = [{
+  '@type': 'SoftwareApplication', name: 'Thiradesk', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Android, iOS', inLanguage: lang,
+  description: L('Guest app and front desk for villas, rooms to let and small hotels: Wi-Fi and house info, requests, room service, chat, online check-in with passport scanning and a local guide.',
+    'Εφαρμογή επισκεπτών και ρεσεψιόν για βίλες, ενοικιαζόμενα δωμάτια και μικρά ξενοδοχεία: Wi-Fi και πληροφορίες, αιτήματα, room service, συνομιλία, online check-in με σάρωση διαβατηρίου και τοπικός οδηγός.'),
+  publisher: { '@id': `${SITE.url}/#org` },
+  offers: PLANS.map((p) => ({ '@type': 'Offer', name: p.name, price: String(p.price), priceCurrency: 'EUR' })),
+}, { '@type': 'WebSite', name: 'Thiradesk', url: `${SITE.url}${to('/')}`, inLanguage: lang }];
+---
+<Base title={L('Thiradesk: the guest app and front desk for villas and hotels', 'Thiradesk: εφαρμογή επισκεπτών και ρεσεψιόν για βίλες και ξενοδοχεία')}
+  description={L('A QR code in every room: guests get Wi-Fi, house info, requests, room service, chat and online check-in in their own language. You get every request on your phone.',
+    'Ένα QR σε κάθε δωμάτιο: οι επισκέπτες βρίσκουν Wi-Fi, πληροφορίες, αιτήματα, room service, συνομιλία και online check-in στη γλώσσα τους. Εσείς λαμβάνετε κάθε αίτημα στο κινητό.')}
+  schema={schema}>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>{L('Your front desk, in every guest\'s pocket.', 'Η ρεσεψιόν σας, στην τσέπη κάθε επισκέπτη.')}</h1>
+      <p class="lead">{L('Thiradesk puts a QR code in every room and villa. Guests scan it for the Wi‑Fi, house info, requests, room service, chat and online check-in, in their own language, with nothing to download. Every request reaches your phone, and none gets lost.',
+        'Το Thiradesk βάζει ένα QR σε κάθε δωμάτιο και βίλα. Οι επισκέπτες το σκανάρουν για το Wi‑Fi, τις πληροφορίες του καταλύματος, αιτήματα, room service, συνομιλία και online check-in, στη γλώσσα τους, χωρίς να κατεβάσουν τίποτα. Κάθε αίτημα φτάνει στο κινητό σας και κανένα δεν χάνεται.')}</p>
+      <div class="actions">
+        <a class="btn btn-main btn-big" href={to('/contact/?topic=demo')} data-umami-event="Book a demo" data-umami-event-from="home hero">{L('Book a demo', 'Κλείστε demo')}</a>
+        <a class="btn btn-line btn-big" href={to('/demo/')} data-umami-event="Live demo page" data-umami-event-from="home hero">{L('Try the live demo', 'Δοκιμάστε το demo')}</a>
+      </div>
+      <ul class="facts">
+        <li>{L('Free for one room or villa', 'Δωρεάν για ένα δωμάτιο ή μία βίλα')}</li>
+        <li>{L('Works on any phone', 'Λειτουργεί σε κάθε κινητό')}</li>
+        <li>{L('Guests in five languages', 'Επισκέπτες σε πέντε γλώσσες')}</li>
+      </ul>
+    </div>
+    <HeroArt screen={gHome} ping={{ title: L('Villa Elia: Beach towels', 'Villa Elia: Πετσέτες θαλάσσης'), text: L('“Two please, we’re going to the cove.”', '«Δύο, παρακαλώ, πάμε στον όρμο.»') }} />
+  </div>
+</section>
+
+<section class="pain">
+  <div class="wrap pain-grid">
+    <h2>{L('Guests ask the same ten things. At midnight. On five different apps.', 'Οι επισκέπτες ρωτούν τα ίδια δέκα πράγματα. Τα μεσάνυχτα. Σε πέντε διαφορετικές εφαρμογές.')}</h2>
+    <div>
+      <p>{L('The Wi‑Fi password, the pool hours, two more towels, a taxi at six. Some write on WhatsApp, some on Airbnb, some knock on the door. You answer the same questions every day, a request on a sticky note gets forgotten, and you\'re never quite off duty.',
+        'Ο κωδικός του Wi‑Fi, το ωράριο της πισίνας, δύο πετσέτες ακόμα, ένα ταξί στις έξι. Άλλοι γράφουν στο WhatsApp, άλλοι στο Airbnb, άλλοι χτυπούν την πόρτα. Απαντάτε τις ίδιες ερωτήσεις κάθε μέρα, ένα αίτημα σε χαρτάκι ξεχνιέται, και δεν είστε ποτέ πραγματικά εκτός υπηρεσίας.')}</p>
+      <p>{L(<><strong>Thiradesk gives all of it one place:</strong> the guest's phone on one side, yours on the other.</>,
+        <><strong>Το Thiradesk τα μαζεύει όλα σε ένα σημείο:</strong> το κινητό του επισκέπτη από τη μία πλευρά, το δικό σας από την άλλη.</>)}</p>
+    </div>
+  </div>
+</section>
+
+<section class="tour">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>{L('One app, two sides', 'Μία εφαρμογή, δύο πλευρές')}</h2>
+      <p>{L('Guests get a simple app for their stay. You and your team get every request, message and arrival in one place.',
+        'Οι επισκέπτες έχουν μια απλή εφαρμογή για τη διαμονή τους. Εσείς και η ομάδα σας βλέπετε κάθε αίτημα, μήνυμα και άφιξη σε ένα σημείο.')}</p>
+    </header>
+    <div class="tour-grid">
+      <div class="side">
+        <div>
+          <h3>{L('For your guests', 'Για τους επισκέπτες σας')}</h3>
+          <ul class="ticks">
+            <li>{L('The Wi‑Fi and everything about the house', 'Το Wi‑Fi και όλα όσα χρειάζεται να ξέρουν')}</li>
+            <li>{L('Requests, room service and bookings in one tap', 'Αιτήματα, room service και κρατήσεις με ένα πάτημα')}</li>
+            <li>{L('Chat in their language, or on WhatsApp', 'Συνομιλία στη γλώσσα τους ή στο WhatsApp')}</li>
+            <li>{L('Online check-in with a passport scan', 'Online check-in με σάρωση διαβατηρίου')}</li>
+            <li>{L('Your local guide, with the places you trust', 'Ο τοπικός σας οδηγός, με τα μέρη που εμπιστεύεστε')}</li>
+          </ul>
+          <a class="more" href={to('/features/#guests')}>{L('What guests see', 'Τι βλέπουν οι επισκέπτες')}</a>
+        </div>
+        <Phone src={gRequests} alt={L('Quick requests in the guest app: extra towels, cleaning, beach towels', 'Γρήγορα αιτήματα στην εφαρμογή επισκεπτών: έξτρα πετσέτες, καθαρισμός, πετσέτες θαλάσσης')} width={210} />
+      </div>
+      <div class="side side-dark">
+        <div>
+          <h3>{L('For you and your team', 'Για εσάς και την ομάδα σας')}</h3>
+          <ul class="ticks">
+            <li>{L('Every request on your phone, with a sound', 'Κάθε αίτημα στο κινητό σας, με ήχο')}</li>
+            <li>{L('Reminders until someone answers', 'Υπενθυμίσεις μέχρι να απαντήσει κάποιος')}</li>
+            <li>{L('Arrivals and check-ins at a glance', 'Αφίξεις και check-in με μια ματιά')}</li>
+            <li>{L('Bookings from Airbnb, Booking.com and Vrbo', 'Κρατήσεις από Airbnb, Booking.com και Vrbo')}</li>
+            <li>{L('A report every month', 'Αναφορά κάθε μήνα')}</li>
+          </ul>
+          <a class="more" href={to('/features/#team')}>{L('What you see', 'Τι βλέπετε εσείς')}</a>
+        </div>
+        <Phone src={aInbox} alt={L('The request inbox on the owner\'s phone: a new request for beach towels', 'Τα αιτήματα στο κινητό του ιδιοκτήτη: ένα νέο αίτημα για πετσέτες θαλάσσης')} width={210} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="made">
+  <div class="wrap made-grid">
+    <a class="made-card" href={to('/villas/')}>
+      <Image src={villaScene} alt="" widths={[600, 1200]} sizes="(max-width: 760px) 100vw, 560px" loading="lazy" />
+      <div>
+        <h3>{L('Villas, holiday homes and rooms to let', 'Βίλες, εξοχικές κατοικίες και ενοικιαζόμενα δωμάτια')}</h3>
+        <p>{L('For hosts who aren\'t on site: answers before guests ask, online check-in, and every booking platform in one list.',
+          'Για οικοδεσπότες που δεν είναι εκεί: απαντήσεις πριν ρωτήσουν οι επισκέπτες, online check-in, και όλες οι πλατφόρμες κρατήσεων σε μία λίστα.')}</p>
+        <span class="go">{L('Thiradesk for villas', 'Το Thiradesk για βίλες')}</span>
+      </div>
+    </a>
+    <a class="made-card" href={to('/hotels/')}>
+      <Image src={hotelScene} alt="" widths={[600, 1200]} sizes="(max-width: 760px) 100vw, 560px" loading="lazy" />
+      <div>
+        <h3>{L('Small hotels', 'Μικρά ξενοδοχεία')}</h3>
+        <p>{L('Room service and pool-bar orders, requests handed to the right person, and reception seeing the whole hotel.',
+          'Room service και παραγγελίες στο pool bar, αιτήματα που πάνε στον σωστό άνθρωπο, και μια ρεσεψιόν που βλέπει όλο το ξενοδοχείο.')}</p>
+        <span class="go">{L('Thiradesk for hotels', 'Το Thiradesk για ξενοδοχεία')}</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<Care />
+
+<section class="live">
+  <div class="wrap live-grid">
+    <div>
+      <h2>{L('See it on your own phone', 'Δείτε το στο δικό σας κινητό')}</h2>
+      <p>{L('Scan the card to open Kyma Villas, a demo business with five villas on Naxos. Look around, ask for towels, send a message. It\'s the real app with made-up guests, and it resets every night.',
+        'Σκανάρετε την κάρτα για να ανοίξετε τις Kyma Villas, μια επιχείρηση demo με πέντε βίλες στη Νάξο. Περιηγηθείτε, ζητήστε πετσέτες, στείλτε ένα μήνυμα. Είναι η πραγματική εφαρμογή με φανταστικούς επισκέπτες, και μηδενίζεται κάθε βράδυ.')}</p>
+      <p class="live-mobile"><a class="btn btn-main btn-big" href={SITE.demo.villas} rel="noopener" data-umami-event="Open demo" data-umami-event-demo="villas">{L('Open the Kyma Villas demo', 'Ανοίξτε το demo Kyma Villas')}</a></p>
+      <p class="live-alt">{L(<>Running a hotel? <a href="/demo/">Try Hotel Galazio too</a>, a 20-room demo with room service and a pool bar.</>,
+        <>Έχετε ξενοδοχείο; <a href="/el/demo/">Δοκιμάστε και το Hotel Galazio</a>, ένα demo 20 δωματίων με room service και pool bar.</>)}</p>
+    </div>
+    <RoomCard place="Kyma Villas" room="Villa Avra" qr="/img/qr-kyma.svg" href={SITE.demo.villas} />
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>{L('Simple prices', 'Απλές τιμές')}</h2>
+      <p>{L(<>Start free with one room or villa. <a href="/pricing/">See everything that's included</a>.</>,
+        <>Ξεκινήστε δωρεάν με ένα δωμάτιο ή μία βίλα. <a href="/el/pricing/">Δείτε τι περιλαμβάνεται</a>.</>)}</p>
+    </header>
+    <Plans full={false} />
+  </div>
+</section>
+
+<Cta />
+</Base>

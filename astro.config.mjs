@@ -12,6 +12,10 @@ export default defineConfig({
     inlineStylesheets: 'never',
   },
   integrations: [
-    sitemap({ filter: (page) => !/\/(thanks|404)\/?$/.test(page) }),
+    // English at /, Greek at /el/: each address lists its twin in the other language.
+    sitemap({
+      filter: (page) => !/\/(thanks|404)\/?$/.test(page),
+      i18n: { defaultLocale: 'en', locales: { en: 'en', el: 'el' } },
+    }),
   ],
 });

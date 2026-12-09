@@ -1,0 +1,50 @@
+---
+// Pricing, in both languages: src/pages/pricing/ and src/pages/el/pricing/.
+import Base from '../layouts/Base.astro';
+import Plans from '../components/Plans.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { SITE, PLANS, faqFor } from '../data/site.js';
+import { langOf, path, picker } from '../i18n.js';
+
+const lang = langOf(Astro.url);
+const L = picker(lang);
+const to = (p: string) => path(lang, p);
+const questions = faqFor('pricing', lang);
+const schema = [{
+  '@type': 'Product', name: 'Thiradesk', brand: { '@id': `${SITE.url}/#org` },
+  description: L('Guest app and front desk for villas, rooms to let and small hotels.', 'Εφαρμογή επισκεπτών και ρεσεψιόν για βίλες, ενοικιαζόμενα δωμάτια και μικρά ξενοδοχεία.'),
+  offers: PLANS.map((p) => ({ '@type': 'Offer', name: p.name, price: String(p.price), priceCurrency: 'EUR', url: `${SITE.url}${to('/pricing/')}` })),
+}];
+---
+<Base title={L('Pricing: free, then from €49 a month | Thiradesk', 'Τιμές: δωρεάν, και μετά από €49 τον μήνα | Thiradesk')}
+  description={L('Thiradesk\'s guest guide is free for one room or villa. Pro is €49 a month for up to 10 villas or rooms, Hotel is €99 a month for up to 30 rooms. Everything included.',
+    'Ο οδηγός επισκεπτών του Thiradesk είναι δωρεάν για ένα δωμάτιο ή μία βίλα. Το Pro κοστίζει €49 τον μήνα για έως 10 βίλες ή δωμάτια, το Hotel €99 τον μήνα για έως 30 δωμάτια.')}
+  crumb={L('Pricing', 'Τιμές')} schema={schema}>
+
+<section class="head-plain">
+  <div class="wrap">
+    <h1>{L('Simple prices', 'Απλές τιμές')}</h1>
+    <p class="lead">{L('Start free with the guest guide for one room or villa. When you want requests, chat and online check-in, every feature is included in both paid plans: you only choose by size.',
+      'Ξεκινήστε δωρεάν με τον οδηγό επισκεπτών για ένα δωμάτιο ή μία βίλα. Όταν θέλετε αιτήματα, συνομιλία και online check-in, και τα δύο πακέτα με συνδρομή τα περιλαμβάνουν όλα: διαλέγετε μόνο με βάση το μέγεθος.')}</p>
+  </div>
+</section>
+
+<section class="pricing pricing-top">
+  <div class="wrap">
+    <Plans />
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap faq-grid">
+    <h2>{L('Questions about prices', 'Ερωτήσεις για τις τιμές')}</h2>
+    <div>
+      <Faq items={questions} group="faq-pricing" />
+      <p class="all"><a href={to('/faq/')}>{L('All questions', 'Όλες οι ερωτήσεις')}</a></p>
+    </div>
+  </div>
+</section>
+
+<Cta />
+</Base>

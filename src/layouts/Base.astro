@@ -1,10 +1,11 @@
 ---
-// Every page: <head> with its own title, description, canonical address, social preview and
+// Every page, in either language (from the address, see src/i18n.js): <head> with its own title, description, canonical address, social preview and
 // structured data, then the header, the page, the footer and the one script.
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../data/site.js';
+import { langOf, twin, bare, picker } from '../i18n.js';
 
 interface Props {
   title: string;          // the full <title>, under ~60 characters
@@ -14,17 +15,22 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, schema = [], crumb, noindex = false } = Astro.props;
+const lang = langOf(Astro.url);
+const L = picker(lang);
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
+// The same page in both languages, for search engines; x-default is the English one.
+const enHref = new URL(bare(Astro.url), SITE.url).href;
+const elHref = new URL(lang === 'el' ? Astro.url.pathname : twin(Astro.url), SITE.url).href;
 const org = { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: `${SITE.url}/`, logo: `${SITE.url}/img/icon-512.png`, email: SITE.email };
 const graph = [org, ...schema];
 if (crumb) graph.push({ '@type': 'BreadcrumbList', itemListElement: [
-  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+  { '@type': 'ListItem', position: 1, name: L('Home', 'Αρχική'), item: lang === 'el' ? `${SITE.url}/el/` : `${SITE.url}/` },
   { '@type': 'ListItem', position: 2, name: crumb, item: canonical },
 ] });
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,10 +38,15 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
 <meta name="description" content={description}>
 {noindex && <meta name="robots" content="noindex">}
 <link rel="canonical" href={canonical}>
+{!noindex && <link rel="alternate" hreflang="en" href={enHref}>}
+{!noindex && <link rel="alternate" hreflang="el" href={elHref}>}
+{!noindex && <link rel="alternate" hreflang="x-default" href={enHref}>}
 <meta name="theme-color" content="#FBF9F5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content={SITE.name}>
 <meta property="og:url" content={canonical}>
+<meta property="og:locale" content={L('en_GB', 'el_GR')}>
+<meta property="og:locale:alternate" content={L('el_GR', 'en_GB')}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:image" content={`${SITE.url}/img/og-image.png`}>
@@ -46,13 +57,14 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
 <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preload" href="/fonts/commissioner-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+{lang === 'el' && <link rel="preload" href="/fonts/commissioner-greek-full-normal.woff2" as="font" type="font/woff2" crossorigin>}
 <link rel="sitemap" href="/sitemap-index.xml">
 <script type="application/ld+json" set:html={ld} />
 <!-- Umami visit counter (self-hosted on Make My Web, no cookies). data-domains: counts only the live site. -->
 <script is:inline defer src="https://analytics.makemyweb.co.uk/script.js" data-website-id="dbd9a2d1-7ac6-47c7-b7ce-a84fdcfd71d6" data-domains="thiradesk.com,www.thiradesk.com"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{L('Skip to content', 'Μετάβαση στο περιεχόμενο')}</a>
 <Header />
 <main id="main">
   <slot />

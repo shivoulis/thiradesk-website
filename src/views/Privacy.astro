@@ -1,0 +1,91 @@
+---
+// The privacy policy, in both languages: src/pages/privacy/ and src/pages/el/privacy/.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+import { langOf, picker } from '../i18n.js';
+const lang = langOf(Astro.url);
+const L = picker(lang);
+// Fill these two in before going live: they show highlighted until then.
+const COMPANY = '';
+const ADDRESS = '';
+---
+<Base title={L('Privacy policy | Thiradesk', 'Πολιτική απορρήτου | Thiradesk')}
+  description={L('How Thiradesk handles the details you send us, and the details of guests at the properties that use it.',
+    'Πώς χειρίζεται το Thiradesk τα στοιχεία που μας στέλνετε, και τα στοιχεία των επισκεπτών στα καταλύματα που το χρησιμοποιούν.')}
+  crumb={L('Privacy', 'Απόρρητο')}>
+<section class="page">
+  <div class="wrap">
+{lang === 'el' ? (
+  <>
+    <h1>Πολιτική απορρήτου</h1>
+    <p class="updated">Τελευταία ενημέρωση: 9 Δεκεμβρίου 2026</p>
+
+    <h2>Ποιοι είμαστε</h2>
+    <p>Το Thiradesk το διαχειρίζεται η {COMPANY || <span class="todo">{L('[company or trading name]', '[επωνυμία ή διακριτικός τίτλος]')}</span>}, {ADDRESS || <span class="todo">{L('[postal address]', '[ταχυδρομική διεύθυνση]')}</span>}. Για οτιδήποτε αφορά τα δεδομένα σας, γράψτε μας στο <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+    <h2>Αυτή η ιστοσελίδα</h2>
+    <p>Η ιστοσελίδα δεν χρησιμοποιεί διαφημιστικά εργαλεία, και οι γραμματοσειρές και οι εικόνες της έρχονται από τον δικό μας server. Βάζει ένα μόνο cookie, και μόνο αν επιλέξετε γλώσσα: το <code>td_lang</code>, που θυμάται την επιλογή σας για ένα χρόνο και δεν περιέχει τίποτα άλλο.</p>
+    <p>Μετράμε τις επισκέψεις με το Umami, ένα εργαλείο στατιστικών φιλικό προς το απόρρητο που φιλοξενούμε εμείς. Δεν βάζει cookies και δεν σας αναγνωρίζει ούτε σας ακολουθεί σε άλλες ιστοσελίδες: καταγράφει ποιες σελίδες προβάλλονται, ποια κουμπιά πατιούνται, την ιστοσελίδα από την οποία ήρθατε, καθώς και τον browser, το είδος της συσκευής και τη χώρα σας, και τα κρατά μόνο ως σύνολα. Όπως κάθε web server, ο δικός μας κρατά για λίγο τεχνικά αρχεία καταγραφής (όπως διευθύνσεις IP και τις σελίδες που ζητήθηκαν), για να λειτουργεί η ιστοσελίδα με ασφάλεια.</p>
+
+    <h2>Όταν επικοινωνείτε μαζί μας ή κλείνετε demo</h2>
+    <p>Όταν στέλνετε τη φόρμα επικοινωνίας ή μας γράφετε email, λαμβάνουμε ό,τι μας γράφετε: το όνομά σας, το email σας, το τηλέφωνό σας αν το δώσετε, το όνομα, το είδος, το μέγεθος και τη χώρα της επιχείρησής σας, και το μήνυμά σας.</p>
+    <ul>
+      <li><strong>Γιατί:</strong> για να σας απαντήσουμε και να κανονίσουμε ένα demo, και, αν γίνετε πελάτης, για να στήσουμε τον λογαριασμό σας. Νομική βάση είναι τα βήματα που μας ζητάτε πριν από μια πιθανή σύμβαση, και το έννομο συμφέρον μας να απαντάμε σε επαγγελματικά ερωτήματα.</li>
+      <li><strong>Πού:</strong> το μήνυμά σας αποθηκεύεται στους servers του Thiradesk στην Ευρωπαϊκή Ένωση και φτάνει στο ταχυδρομείο μας μέσω του παρόχου email μας.</li>
+      <li><strong>Για πόσο:</strong> έως 24 μήνες μετά την τελευταία μας επικοινωνία, εκτός αν γίνετε πελάτης. Μπορείτε να ζητήσετε τη διαγραφή του νωρίτερα οποιαδήποτε στιγμή.</li>
+      <li><strong>Ποιος άλλος:</strong> κανείς. Δεν πουλάμε και δεν μοιραζόμαστε τα στοιχεία σας, και δεν σας προσθέτουμε σε λίστα αλληλογραφίας.</li>
+    </ul>
+
+    <h2>Οι επισκέπτες των καταλυμάτων που χρησιμοποιούν το Thiradesk</h2>
+    <p>Όταν ένα ξενοδοχείο, μια βίλα ή μια επιχείρηση ενοικιαζόμενων δωματίων χρησιμοποιεί το Thiradesk, η επιχείρηση αποφασίζει τι ζητά από τους επισκέπτες της και είναι υπεύθυνη για τα δεδομένα τους. Εμείς τα αποθηκεύουμε και τα επεξεργαζόμαστε για λογαριασμό της, βάσει σύμβασης επεξεργασίας δεδομένων μαζί της.</p>
+    <ul>
+      <li>Τα διαβατήρια και οι ταυτότητες διαβάζονται στο κινητό του ίδιου του επισκέπτη κατά το online check-in. Καμία φωτογραφία ή αντίγραφο του εγγράφου δεν στέλνεται ούτε κρατιέται: αποθηκεύονται μόνο τα στοιχεία που ζητά ο νόμος, κρυπτογραφημένα.</li>
+      <li>Τα δεδομένα φυλάσσονται σε servers στην Ευρωπαϊκή Ένωση, με κρυπτογραφημένα αντίγραφα ασφαλείας κάθε βράδυ σε περισσότερα από ένα σημεία.</li>
+      <li>Οι επισκέπτες που θέλουν να δουν, να διορθώσουν ή να διαγράψουν τα στοιχεία τους απευθύνονται στο κατάλυμα όπου έμειναν. Εμείς βοηθάμε το κατάλυμα να απαντήσει.</li>
+    </ul>
+
+    <h2>Τα δικαιώματά σας</h2>
+    <p>Μπορείτε να ζητήσετε να δείτε τα στοιχεία που έχουμε για εσάς, να τα διορθώσετε, να τα διαγράψετε ή να αντιταχθείτε στον τρόπο που τα χρησιμοποιούμε, καθώς και να ζητήσετε ένα αντίγραφο για να το πάρετε αλλού. Γράψτε μας στο <a href={`mailto:${SITE.email}`}>{SITE.email}</a> και θα σας απαντήσουμε μέσα σε έναν μήνα. Αν δεν μείνετε ικανοποιημένοι με την απάντησή μας, μπορείτε να υποβάλετε καταγγελία στην αρχή προστασίας δεδομένων του τόπου σας (στην Ελλάδα, την Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα).</p>
+
+    <h2>Αλλαγές</h2>
+    <p>Αν αλλάξουμε αυτή την πολιτική, θα ενημερώσουμε αυτή τη σελίδα και την ημερομηνία στην αρχή της.</p>
+  </>
+) : (
+  <>
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated: 9 December 2026</p>
+
+    <h2>Who we are</h2>
+    <p>Thiradesk is run by {COMPANY || <span class="todo">{L('[company or trading name]', '[επωνυμία ή διακριτικός τίτλος]')}</span>}, {ADDRESS || <span class="todo">{L('[postal address]', '[ταχυδρομική διεύθυνση]')}</span>}. For anything about your data, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+    <h2>This website</h2>
+    <p>This website uses no advertising tools, and its fonts and pictures are served from our own server. It sets one cookie, and only if you choose a language: <code>td_lang</code>, which remembers your choice for a year and holds nothing else.</p>
+    <p>We count visits with Umami, a privacy-friendly analytics tool that we host ourselves. It sets no cookies and doesn't identify you or follow you across other websites: it records which pages are viewed, which buttons are used, the referring website, and your browser, device type and country, and keeps them only as totals. Like any web server, ours briefly keeps technical logs (such as IP addresses and the pages asked for) to keep the site running and secure.</p>
+
+    <h2>When you contact us or book a demo</h2>
+    <p>When you send the contact form or email us, we receive what you write: your name, email, phone number if you give it, your business's name, type, size and country, and your message.</p>
+    <ul>
+      <li><strong>Why:</strong> to answer you and arrange a demo, and, if you become a customer, to set up your account. The legal basis is the steps you ask us to take before a possible contract, and our legitimate interest in answering business enquiries.</li>
+      <li><strong>Where:</strong> your message is stored on the Thiradesk servers in the European Union and sent to our mailbox through our email provider.</li>
+      <li><strong>How long:</strong> up to 24 months after our last contact, unless you become a customer. You can ask us to delete it sooner at any time.</li>
+      <li><strong>Who else:</strong> nobody. We don't sell or share your details, and we don't add you to a mailing list.</li>
+    </ul>
+
+    <h2>Guests of the properties that use Thiradesk</h2>
+    <p>When a hotel, villa or rooms business uses Thiradesk, that business decides what it asks its guests and is responsible for their data. We store and process it on the business's behalf, under a data processing agreement with them.</p>
+    <ul>
+      <li>Passports and ID cards are read on the guest's own phone during online check-in. No photo or copy of the document is sent or kept: only the details the law asks for are saved, and they're encrypted.</li>
+      <li>Data is kept on servers in the European Union, with encrypted backups every night in more than one place.</li>
+      <li>Guests who want to see, correct or delete their details should contact the property where they stayed. We help the property answer.</li>
+    </ul>
+
+    <h2>Your rights</h2>
+    <p>You can ask to see the details we hold about you, correct them, delete them, or object to how we use them, and you can ask for a copy to take elsewhere. Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we'll answer within one month. If you're unhappy with our answer, you can complain to the data protection authority where you live.</p>
+
+    <h2>Changes</h2>
+    <p>If we change this policy, we'll update this page and the date at the top.</p>
+  </>
+)}
+  </div>
+</section>
+</Base>

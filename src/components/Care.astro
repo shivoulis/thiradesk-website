@@ -1,0 +1,18 @@
+---
+// How guests' details are looked after (home and features pages).
+import { langOf, picker } from '../i18n.js';
+const L = picker(langOf(Astro.url));
+---
+<section class="care">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>{L('Your guests\' details, handled with care', 'Τα στοιχεία των επισκεπτών σας, με προσοχή')}</h2>
+    </header>
+    <ul class="care-list">
+      <li><h3>{L('No passport copies', 'Χωρίς αντίγραφα διαβατηρίων')}</h3><p>{L('The document is read on the guest\'s phone. Only the details the law asks for are saved, and they\'re encrypted.', 'Το έγγραφο διαβάζεται στο κινητό του επισκέπτη. Αποθηκεύονται μόνο τα στοιχεία που ζητά ο νόμος, κρυπτογραφημένα.')}</p></li>
+      <li><h3>{L('A room\'s code is its guest\'s', 'Το QR του δωματίου ανήκει στον επισκέπτη του')}</h3><p>{L('Each room\'s QR code belongs to the guest staying there, from check-in time to check-out time.', 'Το QR κάθε δωματίου ανήκει στον επισκέπτη που μένει εκεί, από την ώρα του check-in ως την ώρα του check-out.')}</p></li>
+      <li><h3>{L('Hosted in the EU', 'Φιλοξενία στην ΕΕ')}</h3><p>{L('With encrypted backups every night, kept in more than one place.', 'Με κρυπτογραφημένα αντίγραφα ασφαλείας κάθε βράδυ, σε περισσότερα από ένα σημεία.')}</p></li>
+      <li><h3>{L('Your data stays yours', 'Τα δεδομένα σας μένουν δικά σας')}</h3><p>{L('Ask for a full export of your business\'s data whenever you want it.', 'Ζητήστε όποτε θέλετε πλήρη εξαγωγή των δεδομένων της επιχείρησής σας.')}</p></li>
+    </ul>
+  </div>
+</section>

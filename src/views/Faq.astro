@@ -1,0 +1,38 @@
+---
+// All questions, in both languages: src/pages/faq/ and src/pages/el/faq/.
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { faqGroups } from '../data/site.js';
+import { langOf, path, picker } from '../i18n.js';
+const lang = langOf(Astro.url);
+const L = picker(lang);
+const groups = faqGroups(lang);
+const schema = [{ '@type': 'FAQPage', inLanguage: lang, mainEntity: groups.flatMap((g) => g.items).map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) }];
+---
+<Base title={L('FAQ: guest app, AADE declarations and prices | Thiradesk', 'Ερωτήσεις: εφαρμογή επισκεπτών, δηλώσεις ΑΑΔΕ και τιμές | Thiradesk')}
+  description={L('Answers about Thiradesk: how guests use it, setup, Airbnb and Booking.com bookings, AADE short-term stay declarations in Greece, data protection and prices.',
+    'Απαντήσεις για το Thiradesk: πώς το χρησιμοποιούν οι επισκέπτες, ρύθμιση, κρατήσεις Airbnb και Booking.com, δηλώσεις βραχυχρόνιας μίσθωσης στην ΑΑΔΕ, δεδομένα και τιμές.')}
+  crumb={L('FAQ', 'Ερωτήσεις')} schema={schema}>
+
+<section class="head-plain">
+  <div class="wrap">
+    <h1>{L('Questions owners ask', 'Ερωτήσεις ιδιοκτητών')}</h1>
+    <p class="lead">{L(<>Can't find yours? <a href="/contact/?topic=question">Ask us</a> and we'll answer by email.</>,
+      <>Δεν βρίσκετε τη δική σας; <a href={path('el', '/contact/?topic=question')}>Ρωτήστε μας</a> και θα σας απαντήσουμε με email.</>)}</p>
+  </div>
+</section>
+
+<section class="faq-page">
+  <div class="wrap">
+    {groups.map((g) => (
+      <div class="faq-grid" id={g.id}>
+        <h2>{g.group}</h2>
+        <Faq items={g.items} group="faq" />
+      </div>
+    ))}
+  </div>
+</section>
+
+<Cta />
+</Base>

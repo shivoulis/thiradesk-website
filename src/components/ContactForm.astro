@@ -1,56 +1,59 @@
 ---
 // Posts to the Thiradesk app (SITE.leadEndpoint). With JavaScript, js/site.js sends it and shows
-// the answer here; without it, the app redirects to /thanks/ or back here with ?error=...
+// the answer here; without it, the app redirects to /thanks/ (/el/thanks/) or back here with ?error=...
 import { SITE } from '../data/site.js';
+import { langOf, path, picker } from '../i18n.js';
+const lang = langOf(Astro.url);
+const L = picker(lang);
 ---
 <form class="form" id="demo-form" method="post" action={SITE.leadEndpoint} data-endpoint={SITE.leadEndpoint} novalidate>
   <p class="form-error" id="form-error" role="alert" hidden></p>
-  <label class="field field-plan"><span>What can we help with?</span>
+  <label class="field field-plan"><span>{L('What can we help with?', 'Πώς μπορούμε να βοηθήσουμε;')}</span>
     <select name="topic">
-      <option value="demo">Book a demo</option>
-      <option value="question">A question</option>
-      <option value="other">Something else</option>
+      <option value="demo">{L('Book a demo', 'Θέλω ένα demo')}</option>
+      <option value="question">{L('A question', 'Μια ερώτηση')}</option>
+      <option value="other">{L('Something else', 'Κάτι άλλο')}</option>
     </select>
   </label>
   <div class="field-row">
-    <label class="field"><span>Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
+    <label class="field"><span>{L('Your name', 'Το όνομά σας')}</span><input name="name" autocomplete="name" required maxlength="120"></label>
     <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
   </div>
   <div class="field-row">
-    <label class="field"><span>Phone or WhatsApp <em>(optional)</em></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
-    <label class="field"><span>Business name</span><input name="business" autocomplete="organization" required maxlength="160"></label>
+    <label class="field"><span>{L('Phone or WhatsApp', 'Τηλέφωνο ή WhatsApp')} <em>{L('(optional)', '(προαιρετικό)')}</em></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <label class="field"><span>{L('Business name', 'Όνομα επιχείρησης')}</span><input name="business" autocomplete="organization" required maxlength="160"></label>
   </div>
   <div class="field-row field-row-3">
-    <label class="field"><span>Type</span>
+    <label class="field"><span>{L('Type', 'Είδος')}</span>
       <select name="kind">
-        <option value="villas">Villas or homes</option>
-        <option value="rooms">Rooms to let</option>
-        <option value="hotel">Hotel</option>
-        <option value="other">Something else</option>
+        <option value="villas">{L('Villas or homes', 'Βίλες ή κατοικίες')}</option>
+        <option value="rooms">{L('Rooms to let', 'Ενοικιαζόμενα δωμάτια')}</option>
+        <option value="hotel">{L('Hotel', 'Ξενοδοχείο')}</option>
+        <option value="other">{L('Something else', 'Κάτι άλλο')}</option>
       </select>
     </label>
-    <label class="field"><span>Rooms or villas</span><input name="units" type="number" inputmode="numeric" min="1" max="5000"></label>
-    <label class="field"><span>Country</span><input name="country" autocomplete="country-name" maxlength="80"></label>
+    <label class="field"><span>{L('Rooms or villas', 'Δωμάτια ή βίλες')}</span><input name="units" type="number" inputmode="numeric" min="1" max="5000"></label>
+    <label class="field"><span>{L('Country', 'Χώρα')}</span><input name="country" autocomplete="country-name" maxlength="80"></label>
   </div>
-  <label class="field"><span>Your message <em>(optional)</em></span><textarea name="message" rows="4" maxlength="2000"></textarea></label>
-  <label class="field field-plan"><span>Plan</span>
+  <label class="field"><span>{L('Your message', 'Το μήνυμά σας')} <em>{L('(optional)', '(προαιρετικό)')}</em></span><textarea name="message" rows="4" maxlength="2000"></textarea></label>
+  <label class="field field-plan"><span>{L('Plan', 'Πακέτο')}</span>
     <select name="plan">
-      <option value="">Not sure yet</option>
+      <option value="">{L('Not sure yet', 'Δεν ξέρω ακόμα')}</option>
       <option value="free">Free</option>
       <option value="pro">Pro</option>
       <option value="hotel">Hotel</option>
-      <option value="larger">More than 30 rooms</option>
+      <option value="larger">{L('More than 30 rooms', 'Πάνω από 30 δωμάτια')}</option>
     </select>
   </label>
-  <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label></div>
+  <div class="hp" aria-hidden="true"><label>{L('Leave this empty', 'Αφήστε το κενό')}<input name="company_site" tabindex="-1" autocomplete="off"></label></div>
   <input type="hidden" name="t" value="">
-  <input type="hidden" name="page" value="/contact/">
+  <input type="hidden" name="page" value={path(lang, '/contact/')}>
   <div class="form-foot">
-    <button class="btn btn-main btn-big" type="submit">Send</button>
-    <p class="form-note">We use your details only to answer you. See our <a href="/privacy/">privacy policy</a>.</p>
+    <button class="btn btn-main btn-big" type="submit">{L('Send', 'Αποστολή')}</button>
+    <p class="form-note">{L('We use your details only to answer you. See our', 'Χρησιμοποιούμε τα στοιχεία σας μόνο για να σας απαντήσουμε. Δείτε την')} <a href={path(lang, '/privacy/')}>{L('privacy policy', 'πολιτική απορρήτου')}</a>.</p>
   </div>
 </form>
 <div class="form-done" id="form-done" hidden tabindex="-1">
-  <h3>Sent</h3>
-  <p id="form-done-text">Thanks. We have your message and will reply by email.</p>
+  <h3>{L('Sent', 'Στάλθηκε')}</h3>
+  <p id="form-done-text">{L('Thanks. We have your message and will reply by email.', 'Ευχαριστούμε. Λάβαμε το μήνυμά σας και θα σας απαντήσουμε με email.')}</p>
 </div>

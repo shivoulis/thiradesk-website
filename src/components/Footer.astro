@@ -2,20 +2,24 @@
 // Footer: the brand and contact on the left, then the site map in two labelled columns.
 // The links repeat the header on purpose: on phones the header menu is folded away, and every
 // page linking to For villas / For hotels helps those pages rank.
-import { SITE } from '../data/site.js';
+import { SITE, tr } from '../data/site.js';
+import { langOf, path, twin, picker } from '../i18n.js';
+const lang = langOf(Astro.url);
+const L = picker(lang);
+const other = lang === 'el' ? 'en' : 'el';
 const columns = [
   { title: 'Thiradesk', links: [
-    { href: '/features/', label: 'Features' },
-    { href: '/villas/', label: 'For villas' },
-    { href: '/hotels/', label: 'For hotels' },
-    { href: '/pricing/', label: 'Pricing' },
-    { href: '/demo/', label: 'Live demo' },
+    { href: path(lang, '/features/'), label: L('Features', 'Λειτουργίες') },
+    { href: path(lang, '/villas/'), label: L('For villas', 'Για βίλες') },
+    { href: path(lang, '/hotels/'), label: L('For hotels', 'Για ξενοδοχεία') },
+    { href: path(lang, '/pricing/'), label: L('Pricing', 'Τιμές') },
+    { href: path(lang, '/demo/'), label: L('Live demo', 'Ζωντανό demo') },
   ] },
-  { title: 'Help', links: [
-    { href: '/faq/', label: 'FAQ' },
-    { href: '/contact/', label: 'Contact' },
-    { href: SITE.login, label: 'Log in' },
-    { href: '/privacy/', label: 'Privacy' },
+  { title: L('Help', 'Βοήθεια'), links: [
+    { href: path(lang, '/faq/'), label: L('FAQ', 'Ερωτήσεις') },
+    { href: path(lang, '/contact/'), label: L('Contact', 'Επικοινωνία') },
+    { href: `${SITE.login}${lang === 'el' ? '?lang=el' : ''}`, label: L('Log in', 'Σύνδεση') },
+    { href: path(lang, '/privacy/'), label: L('Privacy', 'Απόρρητο') },
   ] },
 ];
 ---
@@ -23,8 +27,9 @@ const columns = [
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <img src="/img/thiradesk-lockup-reversed.svg" alt="Thiradesk" width="164" height="30" loading="lazy">
-      <p>{SITE.tagline}</p>
+      <p>{tr(SITE.tagline, lang)}</p>
       <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <p><a class="lang-switch" href={`${twin(Astro.url)}?lang=${other}`} hreflang={other} lang={other} data-lang={other}>{L('Ελληνικά', 'English')}</a></p>
       <p class="small">© <span data-year>{new Date().getFullYear()}</span> Thiradesk</p>
     </div>
     {columns.map((c) => (

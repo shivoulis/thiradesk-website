@@ -1,0 +1,64 @@
+---
+// The live demo, in both languages: src/pages/demo/ and src/pages/el/demo/.
+import Base from '../layouts/Base.astro';
+import RoomCard from '../components/RoomCard.astro';
+import Cta from '../components/Cta.astro';
+import { SITE } from '../data/site.js';
+import { langOf, picker } from '../i18n.js';
+const L = picker(langOf(Astro.url));
+---
+<Base title={L('Live demo: try Thiradesk on your phone | Thiradesk', 'Ζωντανό demo: δοκιμάστε το Thiradesk στο κινητό σας | Thiradesk')}
+  description={L('Scan a QR code and try Thiradesk as a guest: Kyma Villas, a villa business on Naxos, and Hotel Galazio, a 20-room hotel with room service in Chania.',
+    'Σκανάρετε ένα QR και δοκιμάστε το Thiradesk σαν επισκέπτης: Kyma Villas, βίλες στη Νάξο, και Hotel Galazio, ξενοδοχείο 20 δωματίων με room service στα Χανιά.')}
+  crumb={L('Live demo', 'Ζωντανό demo')}>
+
+<section class="head-plain">
+  <div class="wrap">
+    <h1>{L('Try Thiradesk on your phone', 'Δοκιμάστε το Thiradesk στο κινητό σας')}</h1>
+    <p class="lead">{L('Two demo businesses, running on the real app with made-up guests. Scan a card with your phone\'s camera, or tap the button if you\'re already on your phone. Everything resets every night.',
+      'Δύο επιχειρήσεις demo, στην πραγματική εφαρμογή με φανταστικούς επισκέπτες. Σκανάρετε μια κάρτα με την κάμερα του κινητού σας, ή πατήστε το κουμπί αν είστε ήδη στο κινητό. Όλα μηδενίζονται κάθε βράδυ.')}</p>
+  </div>
+</section>
+
+<section class="demos">
+  <div class="wrap demo-grid">
+    <article class="demo">
+      <div>
+        <h2>Kyma Villas</h2>
+        <p>{L('Five stone villas above the sea on Naxos. Try the Wi‑Fi and house info, ask for beach towels, book the private chef, and see the local guide with two recommended businesses.',
+          'Πέντε πέτρινες βίλες πάνω από τη θάλασσα στη Νάξο. Δείτε το Wi‑Fi και τις πληροφορίες, ζητήστε πετσέτες θαλάσσης, κλείστε τον ιδιωτικό σεφ, και ανοίξτε τον τοπικό οδηγό με δύο προτεινόμενες επιχειρήσεις.')}</p>
+        <p><a class="btn btn-main" href={SITE.demo.villas} rel="noopener" data-umami-event="Open demo" data-umami-event-demo="villas">{L('Open the villa demo', 'Ανοίξτε το demo για βίλες')}</a></p>
+      </div>
+      <RoomCard place="Kyma Villas" room="Villa Avra" qr="/img/qr-kyma.svg" href={SITE.demo.villas} />
+    </article>
+    <article class="demo">
+      <div>
+        <h2>Hotel Galazio</h2>
+        <p>{L('A 20-room hotel on Platanias beach, Chania. Order breakfast to the room or a freddo espresso to the pool, book a massage for two, and ask reception for a baby cot.',
+          'Ένα ξενοδοχείο 20 δωματίων στην παραλία του Πλατανιά, στα Χανιά. Παραγγείλτε πρωινό στο δωμάτιο ή ένα freddo espresso στην πισίνα, κλείστε μασάζ για δύο, και ζητήστε από τη ρεσεψιόν ένα βρεφικό κρεβατάκι.')}</p>
+        <p><a class="btn btn-main" href={SITE.demo.hotel} rel="noopener" data-umami-event="Open demo" data-umami-event-demo="hotel">{L('Open the hotel demo', 'Ανοίξτε το demo για ξενοδοχεία')}</a></p>
+      </div>
+      <RoomCard place="Hotel Galazio" room={L('Your room', 'Το δωμάτιό σας')} qr="/img/qr-galazio.svg" href={SITE.demo.hotel} />
+    </article>
+  </div>
+</section>
+
+<section class="try">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>{L('Things to try', 'Τι να δοκιμάσετε')}</h2>
+      <p>{L('What you send arrives in the demo\'s real inbox, the way it would reach you and your team.', 'Ό,τι στείλετε φτάνει στα πραγματικά αιτήματα του demo, όπως θα έφτανε σε εσάς και την ομάδα σας.')}</p>
+    </header>
+    <ul class="try-list">
+      <li><h3>{L('Ask for something', 'Ζητήστε κάτι')}</h3><p>{L(<>Open <em>Need something?</em> and ask for towels, with a note.</>, <>Ανοίξτε το <em>Χρειάζεστε κάτι;</em> και ζητήστε πετσέτες, με μια σημείωση.</>)}</p></li>
+      <li><h3>{L('Order or book', 'Παραγγείλτε ή κλείστε')}</h3><p>{L('Add breakfast to an order, or book a transfer for tomorrow morning.', 'Βάλτε πρωινό σε μια παραγγελία, ή κλείστε μια μεταφορά για αύριο το πρωί.')}</p></li>
+      <li><h3>{L('Send a message', 'Στείλτε μήνυμα')}</h3><p>{L('Write in your own language, the way your guests will.', 'Γράψτε στη γλώσσα σας, όπως θα κάνουν οι επισκέπτες σας.')}</p></li>
+      <li><h3>{L('Switch language', 'Αλλάξτε γλώσσα')}</h3><p>{L('Tap the language button and see the app in Greek, German, Italian or French.', 'Πατήστε το κουμπί γλώσσας και δείτε την εφαρμογή στα αγγλικά, γερμανικά, ιταλικά ή γαλλικά.')}</p></li>
+    </ul>
+  </div>
+</section>
+
+<Cta title={L('Want to see your side too?', 'Θέλετε να δείτε και τη δική σας πλευρά;')}
+  text={L('In a demo we show you the panel: requests arriving, the team\'s lists, arrivals and the monthly report, with your own rooms set up.',
+    'Σε ένα demo σας δείχνουμε τον πίνακα ελέγχου: τα αιτήματα που φτάνουν, τις λίστες της ομάδας, τις αφίξεις και τη μηνιαία αναφορά, με τα δικά σας δωμάτια.')} />
+</Base>

@@ -1,0 +1,41 @@
+---
+// Contact, in both languages: src/pages/contact/ and src/pages/el/contact/.
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { SITE } from '../data/site.js';
+import { langOf, path, picker } from '../i18n.js';
+const lang = langOf(Astro.url);
+const L = picker(lang);
+---
+<Base title={L('Contact Thiradesk and book a demo', 'Επικοινωνία με το Thiradesk και κλείσιμο demo')}
+  description={L('Book a Thiradesk demo or ask us a question about the guest app for villas, rooms and small hotels. Write to info@thiradesk.com or use the form.',
+    'Κλείστε ένα demo του Thiradesk ή κάντε μας μια ερώτηση για την εφαρμογή επισκεπτών για βίλες, δωμάτια και μικρά ξενοδοχεία. Γράψτε στο info@thiradesk.com ή στη φόρμα.')}
+  crumb={L('Contact', 'Επικοινωνία')}>
+
+<section class="head-plain">
+  <div class="wrap">
+    <h1>{L('Contact us', 'Επικοινωνήστε μαζί μας')}</h1>
+    <p class="lead">{L('Book a demo, ask a question, or tell us about your property. We answer every message by email.', 'Κλείστε ένα demo, κάντε μια ερώτηση ή πείτε μας για το κατάλυμά σας. Απαντάμε σε κάθε μήνυμα με email.')}</p>
+  </div>
+</section>
+
+<section class="contact book">
+  <div class="wrap book-grid">
+    <div class="contact-side">
+      <div class="block">
+        <h2>Email</h2>
+        <p><a class="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <div class="block">
+        <h2>{L('Booking a demo', 'Κλείνοντας ένα demo')}</h2>
+        <p>{L('Tell us how many rooms or villas you have and where. We\'ll arrange a time and show you Thiradesk with your own property set up.', 'Πείτε μας πόσα δωμάτια ή βίλες έχετε και πού. Θα κανονίσουμε μια ώρα και θα σας δείξουμε το Thiradesk στημένο με το δικό σας κατάλυμα.')}</p>
+      </div>
+      <div class="block">
+        <h2>{L('Rather try it first?', 'Προτιμάτε να το δοκιμάσετε πρώτα;')}</h2>
+        <p>{L(<><a href="/demo/">Open the live demo</a> on your phone and look around as a guest.</>, <><a href={path('el', '/demo/')}>Ανοίξτε το ζωντανό demo</a> στο κινητό σας και δείτε το σαν επισκέπτης.</>)}</p>
+      </div>
+    </div>
+    <ContactForm />
+  </div>
+</section>
+</Base>

@@ -1,24 +1,38 @@
 ---
-import { PLANS, EVERYTHING, SITE } from '../data/site.js';
+import { plansFor, everythingFor, SITE } from '../data/site.js';
+import { langOf, path, picker } from '../i18n.js';
+const lang = langOf(Astro.url);
+const L = picker(lang);
 interface Props { full?: boolean }
 const { full = true } = Astro.props;
+// The app's sign-up page opens in the same language.
+const signup = (id: string) => `${SITE.signup}?plan=${id}${lang === 'el' ? '&lang=el' : ''}`;
 ---
 <div class="plans">
-  {PLANS.map((p) => (
+  {plansFor(lang).map((p) => (
     <article class:list={['plan', { 'plan-pick': p.pick }]}>
       <h3>{p.name}</h3>
       <p class="plan-for">{p.for}</p>
-      <p class="price"><span class="amount">€{p.price}</span>{p.price > 0 && <span class="per">a month</span>}</p>
+      <p class="price"><span class="amount">€{p.price}</span>{p.price > 0 && <span class="per">{L('a month', 'τον μήνα')}</span>}</p>
       <ul class="plan-list">{p.items.map((i) => <li>{i}</li>)}</ul>
-      <a class:list={['btn', p.pick ? 'btn-main' : 'btn-line']} href={`${SITE.signup}?plan=${p.id}`} data-umami-event="Start sign-up" data-umami-event-plan={p.id}>{p.cta}</a>
+      <a class:list={['btn', p.pick ? 'btn-main' : 'btn-line']} href={signup(p.id)} data-umami-event="Start sign-up" data-umami-event-plan={p.id}>{p.cta}</a>
     </article>
   ))}
 </div>
 {full && (
   <div class="everything">
-    <h3>Pro and Hotel include everything</h3>
-    <ul class="everything-list">{EVERYTHING.map((i) => <li>{i}</li>)}</ul>
+    <h3>{L('Pro and Hotel include everything', 'Τα Pro και Hotel τα περιλαμβάνουν όλα')}</h3>
+    <ul class="everything-list">{everythingFor(lang).map((i) => <li>{i}</li>)}</ul>
   </div>
 )}
-<p class="bigger">Every account starts with the guest guide straight away. Choose Pro or Hotel and we'll call you to switch on the rest. Rather see it first? <a href="/contact/?topic=demo">Book a demo</a>.</p>
-<p class="bigger">Prices are per month and exclude VAT. More than 30 rooms, or several properties? <a href="/contact/?plan=larger">Tell us about them</a> and we'll put together a price.</p>
+{lang === 'el' ? (
+  <>
+    <p class="bigger">Κάθε λογαριασμός ξεκινά αμέσως με τον οδηγό επισκεπτών. Επιλέξτε Pro ή Hotel και θα σας καλέσουμε για να ενεργοποιήσουμε τα υπόλοιπα. Θέλετε να το δείτε πρώτα; <a href={path(lang, '/contact/?topic=demo')}>Κλείστε ένα demo</a>.</p>
+    <p class="bigger">Οι τιμές είναι μηνιαίες και δεν περιλαμβάνουν ΦΠΑ. Περισσότερα από 30 δωμάτια ή περισσότερα καταλύματα; <a href={path(lang, '/contact/?plan=larger')}>Πείτε μας γι’ αυτά</a> και θα σας δώσουμε τιμή.</p>
+  </>
+) : (
+  <>
+    <p class="bigger">Every account starts with the guest guide straight away. Choose Pro or Hotel and we'll call you to switch on the rest. Rather see it first? <a href="/contact/?topic=demo">Book a demo</a>.</p>
+    <p class="bigger">Prices are per month and exclude VAT. More than 30 rooms, or several properties? <a href="/contact/?plan=larger">Tell us about them</a> and we'll put together a price.</p>
+  </>
+)}

@@ -1,0 +1,186 @@
+---
+// Features, in both languages: src/pages/features/ and src/pages/el/features/.
+import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Phone from '../components/Phone.astro';
+import Frame from '../components/Frame.astro';
+import Cta from '../components/Cta.astro';
+import Care from '../components/Care.astro';
+import { langOf, path, picker } from '../i18n.js';
+import checkin from '../assets/screens/checkin-scanned.png';
+import gHome from '../assets/screens/g-home.png';
+import gRequests from '../assets/screens/g-requests.png';
+import gMenu from '../assets/screens/g-menu.png';
+import gServices from '../assets/screens/g-services.png';
+import gGuide from '../assets/screens/g-guide.png';
+import aInbox from '../assets/screens/a-inbox.png';
+import dOverview from '../assets/screens/d-overview.png';
+const lang = langOf(Astro.url);
+const L = picker(lang);
+const to = (p: string) => path(lang, p);
+---
+<Base title={L('Features: guest app, requests and online check-in | Thiradesk', 'Λειτουργίες: εφαρμογή επισκεπτών, αιτήματα, online check-in | Thiradesk')}
+  description={L('Everything Thiradesk does: Wi-Fi and house info, requests, room service, chat, online check-in with passport scanning, local guide, alerts, arrivals and reports.',
+    'Όλα όσα κάνει το Thiradesk: Wi-Fi και πληροφορίες, αιτήματα, room service, συνομιλία, online check-in με σάρωση διαβατηρίου, τοπικός οδηγός, ειδοποιήσεις, αφίξεις και αναφορές.')}
+  crumb={L('Features', 'Λειτουργίες')}>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>{L('Everything a stay needs, on two phones', 'Ό,τι χρειάζεται μια διαμονή, σε δύο κινητά')}</h1>
+      <p class="lead">{L('From the online check-in to the thank-you after check-out, here\'s what your guests see, and what arrives on your side.',
+        'Από το online check-in ως το ευχαριστώ μετά το check-out: τι βλέπουν οι επισκέπτες σας και τι φτάνει σε εσάς.')}</p>
+      <div class="actions">
+        <a class="btn btn-main btn-big" href={to('/contact/?topic=demo')} data-umami-event="Book a demo" data-umami-event-from="features hero">{L('Book a demo', 'Κλείστε demo')}</a>
+        <a class="btn btn-line btn-big" href={to('/demo/')} data-umami-event="Live demo page" data-umami-event-from="features hero">{L('Try the live demo', 'Δοκιμάστε το demo')}</a>
+      </div>
+    </div>
+    <HeroArt small screen={checkin} ping={{ title: L('Villa Alati: checked in online', 'Villa Alati: online check-in'), text: L('James Taylor, passport read on his phone.', 'James Taylor, το διαβατήριο διαβάστηκε στο κινητό του.') }} />
+  </div>
+</section>
+
+<section class="stay" id="guests">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>{L('A whole stay, on the guest\'s phone', 'Όλη η διαμονή, στο κινητό του επισκέπτη')}</h2>
+      <p>{L('Nothing to install. Guests scan the card in their room, or tap the link you send, and it opens in their browser in English, Greek, German, Italian or French.',
+        'Τίποτα για εγκατάσταση. Οι επισκέπτες σκανάρουν την κάρτα στο δωμάτιο ή πατούν τον σύνδεσμο που τους στέλνετε, και ανοίγει στον browser τους στα αγγλικά, ελληνικά, γερμανικά, ιταλικά ή γαλλικά.')}</p>
+    </header>
+    <ol class="timeline">
+      <li class="moment">
+        <div class="moment-text">
+          <p class="when">{L('Before they arrive', 'Πριν φτάσουν')}</p>
+          <h3>{L('Online check-in, passport read on their phone', 'Online check-in, με το διαβατήριο να διαβάζεται στο κινητό τους')}</h3>
+          <p>{L('A link goes out a few days before arrival. Guests fill in their details and scan their passport or ID with the camera. The details are read on their own phone and no copy of the document is kept.',
+            'Λίγες μέρες πριν την άφιξη φεύγει ένας σύνδεσμος. Οι επισκέπτες συμπληρώνουν τα στοιχεία τους και σκανάρουν το διαβατήριο ή την ταυτότητα με την κάμερα. Τα στοιχεία διαβάζονται στο δικό τους κινητό και κανένα αντίγραφο του εγγράφου δεν κρατιέται.')}</p>
+          <p>{L('You see who has checked in, whose details were scanned or typed, and any name that doesn\'t match the booking. House rules are accepted at the same time.',
+            'Βλέπετε ποιος έκανε check-in, ποιανού τα στοιχεία σκαναρίστηκαν ή γράφτηκαν με το χέρι, και κάθε όνομα που δεν ταιριάζει με την κράτηση. Οι κανόνες του καταλύματος γίνονται αποδεκτοί την ίδια στιγμή.')}</p>
+        </div>
+        <Phone src={checkin} alt={L('Online check-in for Kyma Villas: passport details read from the document and filled in', 'Online check-in για τις Kyma Villas: τα στοιχεία του διαβατηρίου διαβάστηκαν και συμπληρώθηκαν')} />
+      </li>
+      <li class="moment">
+        <div class="moment-text">
+          <p class="when">{L('On arrival', 'Στην άφιξη')}</p>
+          <h3>{L('The Wi‑Fi and the house, on one screen', 'Το Wi‑Fi και το κατάλυμα, σε μία οθόνη')}</h3>
+          <p>{L('The Wi‑Fi password with a copy button, check-out time, how the hot water works, where the bins go. Write it once and it answers the same questions every day, for every guest.',
+            'Ο κωδικός του Wi‑Fi με κουμπί αντιγραφής, η ώρα του check-out, πώς λειτουργεί το ζεστό νερό, πού πάνε τα σκουπίδια. Γράψτε τα μία φορά και απαντούν τις ίδιες ερωτήσεις κάθε μέρα, σε κάθε επισκέπτη.')}</p>
+        </div>
+        <Phone src={gHome} alt={L('The Kyma Villas guest app home: welcome, Wi-Fi details and the main sections', 'Η αρχική της εφαρμογής επισκεπτών Kyma Villas: καλωσόρισμα, στοιχεία Wi-Fi και οι κύριες ενότητες')} />
+      </li>
+      <li class="moment moment-wide">
+        <div class="moment-text">
+          <p class="when">{L('During the stay', 'Κατά τη διαμονή')}</p>
+          <h3>{L('Requests, orders and bookings in one tap', 'Αιτήματα, παραγγελίες και κρατήσεις με ένα πάτημα')}</h3>
+          <p>{L('Extra towels, a cleaning, something broken. Breakfast to the room or drinks to the sunbed. A transfer, a massage or a boat for the day, at your prices.',
+            'Έξτρα πετσέτες, ένας καθαρισμός, κάτι που χάλασε. Πρωινό στο δωμάτιο ή ποτά στην ξαπλώστρα. Μια μεταφορά, ένα μασάζ ή ένα σκάφος για τη μέρα, στις τιμές σας.')}</p>
+          <p>{L('For anything else, guests message you right in the app, or on WhatsApp if they prefer.',
+            'Για οτιδήποτε άλλο, οι επισκέπτες σάς γράφουν μέσα στην εφαρμογή ή στο WhatsApp, αν το προτιμούν.')}</p>
+        </div>
+        <div class="trio">
+          <Phone src={gRequests} alt={L('Quick requests: extra towels, cleaning, beach towels, barbecue charcoal', 'Γρήγορα αιτήματα: έξτρα πετσέτες, καθαρισμός, πετσέτες θαλάσσης, κάρβουνα για μπάρμπεκιου')} width={220} />
+          <Phone src={gMenu} alt={L('Hotel Galazio pool bar menu with prices and add buttons', 'Ο κατάλογος του pool bar του Hotel Galazio με τιμές και κουμπιά προσθήκης')} width={220} />
+          <Phone src={gServices} alt={L('Services and experiences with prices: airport transfer, car rental, private chef', 'Υπηρεσίες και εμπειρίες με τιμές: μεταφορά από το αεροδρόμιο, ενοικίαση αυτοκινήτου, ιδιωτικός σεφ')} width={220} />
+        </div>
+      </li>
+      <li class="moment">
+        <div class="moment-text">
+          <p class="when">{L('Out and about', 'Βόλτες στην περιοχή')}</p>
+          <h3>{L('Your local guide, with the places you trust', 'Ο τοπικός σας οδηγός, με τα μέρη που εμπιστεύεστε')}</h3>
+          <p>{L('Your beaches, tavernas and walks, with photos and a map link. Mark the businesses you know as recommended and add an offer for your guests: they call, book or find them with one tap.',
+            'Οι παραλίες, οι ταβέρνες και οι διαδρομές σας, με φωτογραφίες και σύνδεσμο χάρτη. Σημειώστε τις επιχειρήσεις που ξέρετε ως προτεινόμενες και προσθέστε μια προσφορά για τους επισκέπτες σας: τις καλούν, κλείνουν ή τις βρίσκουν με ένα πάτημα.')}</p>
+        </div>
+        <Phone src={gGuide} alt={L('Local guide with two recommended businesses and their offers for guests', 'Τοπικός οδηγός με δύο προτεινόμενες επιχειρήσεις και τις προσφορές τους για τους επισκέπτες')} />
+      </li>
+      <li class="moment moment-last">
+        <div class="moment-text">
+          <p class="when">{L('Going home', 'Η αναχώρηση')}</p>
+          <h3>{L('A thank-you, and a review', 'Ένα ευχαριστώ και μια κριτική')}</h3>
+          <p>{L('Guests can rate their stay in the app at any time, so a low rating reaches you while they\'re still there. After check-out, an email thanks them and asks for a review on your Google page.',
+            'Οι επισκέπτες βαθμολογούν τη διαμονή τους στην εφαρμογή όποτε θέλουν, οπότε μια χαμηλή βαθμολογία σας φτάνει όσο είναι ακόμα εκεί. Μετά το check-out, ένα email τους ευχαριστεί και τους ζητά μια κριτική στη σελίδα σας στο Google.')}</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="desk" id="team">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>{L('Meanwhile, at the desk', 'Στο μεταξύ, στη ρεσεψιόν')}</h2>
+      <p>{L('Every request lands on your phone with a sound, and on the computer at reception. If nobody answers in five minutes, Thiradesk alerts you again. After fifteen, it emails you as well.',
+        'Κάθε αίτημα φτάνει στο κινητό σας με ήχο, και στον υπολογιστή της ρεσεψιόν. Αν κανείς δεν απαντήσει σε πέντε λεπτά, το Thiradesk σάς ειδοποιεί ξανά. Μετά από δεκαπέντε, σας στέλνει και email.')}</p>
+    </header>
+    <div class="desk-shots">
+      <Frame src={dOverview} alt={L('The Thiradesk panel on a computer: Hotel Galazio\'s overview with open requests, arrivals and ratings', 'Ο πίνακας ελέγχου του Thiradesk σε υπολογιστή: η επισκόπηση του Hotel Galazio με ανοιχτά αιτήματα, αφίξεις και βαθμολογίες')} class="screen" />
+      <Phone src={aInbox} alt={L('The request inbox on a phone: a new request for beach towels from Villa Elia', 'Τα αιτήματα σε κινητό: ένα νέο αίτημα για πετσέτες θαλάσσης από τη Villa Elia')} class="phone-desk" width={270} />
+    </div>
+    <ul class="perks">
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5v3.2L5 15.5h14l-1.5-3.3V9A5.5 5.5 0 0 0 12 3.5zM9.5 18.5a2.5 2.5 0 0 0 5 0"/></svg>
+        <h3>{L('Requests you can\'t miss', 'Αιτήματα που δεν ξεφεύγουν')}</h3>
+        <p>{L('Phone alerts, a sound at reception, Telegram if you like it. Reminders keep coming until someone answers.', 'Ειδοποιήσεις στο κινητό, ήχος στη ρεσεψιόν, και Telegram αν θέλετε. Οι υπενθυμίσεις συνεχίζονται μέχρι να απαντήσει κάποιος.')}</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg>
+        <h3>{L('Share the work, or don\'t', 'Μοιράστε τη δουλειά, αν θέλετε')}</h3>
+        <p>{L('Let reception handle everything, or send towels to housekeeping and the leak to maintenance. Each person sees their own list.', 'Αφήστε τη ρεσεψιόν να τα χειρίζεται όλα, ή στείλτε τις πετσέτες στην καθαριότητα και τη διαρροή στη συντήρηση. Ο καθένας βλέπει τη δική του λίστα.')}</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16 7.5l2.5 2.5M18.5 5l2 2"/></svg>
+        <h3>{L('Arrivals at a glance', 'Αφίξεις με μια ματιά')}</h3>
+        <p>{L('Who has checked in online, whose passport was read, whose name doesn\'t match the booking, and who has arrived.', 'Ποιος έκανε online check-in, ποιανού το διαβατήριο διαβάστηκε, ποιανού το όνομα δεν ταιριάζει με την κράτηση, και ποιος έφτασε.')}</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        <h3>{L('Bookings arrive by themselves', 'Οι κρατήσεις έρχονται μόνες τους')}</h3>
+        <p>{L('Add the calendar link from Airbnb, Booking.com or Vrbo, and new bookings appear as arrivals. Early check-in and late check-out are set per booking.', 'Προσθέστε τον σύνδεσμο ημερολογίου από Airbnb, Booking.com ή Vrbo, και οι νέες κρατήσεις εμφανίζονται ως αφίξεις. Νωρίτερο check-in και αργότερο check-out ορίζονται ανά κράτηση.')}</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h15A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5H10L5.5 20v-3.5h-1A1.5 1.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M7.5 9h9M7.5 12h6"/></svg>
+        <h3>{L('Messages in any language', 'Μηνύματα σε κάθε γλώσσα')}</h3>
+        <p>{L('Guests write in their own language. One tap shows you the translation and helps you answer in theirs.', 'Οι επισκέπτες γράφουν στη γλώσσα τους. Με ένα πάτημα βλέπετε τη μετάφραση και απαντάτε στη δική τους.')}</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8M7 17H4.5A1.5 1.5 0 0 1 3 15.5v-6A1.5 1.5 0 0 1 4.5 8h15A1.5 1.5 0 0 1 21 9.5v6a1.5 1.5 0 0 1-1.5 1.5H17"/><path d="M7 13.5h10v7H7z"/></svg>
+        <h3>{L('Orders print in the kitchen', 'Οι παραγγελίες τυπώνονται στην κουζίνα')}</h3>
+        <p>{L('Room service and pool-bar orders can print on a low-cost ticket printer at the bar or kitchen, as well as reaching your phone.', 'Οι παραγγελίες room service και pool bar μπορούν να τυπώνονται σε οικονομικό εκτυπωτή στο μπαρ ή στην κουζίνα, εκτός από το να φτάνουν στο κινητό σας.')}</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17M7 16.5V12M12 16.5V7M17 16.5v-6"/></svg>
+        <h3>{L('A report every month', 'Αναφορά κάθε μήνα')}</h3>
+        <p>{L('Requests and how fast you answered, chats, ratings, check-ins and recommendations, ready to print or save as a PDF.', 'Αιτήματα και πόσο γρήγορα απαντήσατε, συνομιλίες, βαθμολογίες, check-in και προτάσεις, έτοιμα για εκτύπωση ή PDF.')}</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+        <h3>{L('On your home screen', 'Στην αρχική οθόνη σας')}</h3>
+        <p>{L('The panel installs like an app on your phone, in English or Greek. Nothing to buy: the phones you have are enough.', 'Ο πίνακας ελέγχου εγκαθίσταται σαν εφαρμογή στο κινητό σας, στα ελληνικά ή στα αγγλικά. Δεν χρειάζεται να αγοράσετε τίποτα: τα κινητά που έχετε αρκούν.')}</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="partners" id="partners">
+  <div class="wrap partners-grid">
+    <div class="tally" aria-label={L('Example from the demo: 63 taps on recommended places in 30 days', 'Παράδειγμα από το demo: 63 πατήματα σε προτεινόμενα μέρη σε 30 μέρες')}>
+      <p class="tally-number">63</p>
+      <p class="tally-label">{L('taps on recommended places in the last 30 days, at one demo villa business', 'πατήματα σε προτεινόμενα μέρη τις τελευταίες 30 μέρες, σε μία επιχείρηση βιλών του demo')}</p>
+      <ul class="tally-rows">
+        <li><span>{L('Call', 'Κλήση')}</span><span>21</span></li>
+        <li><span>{L('Website', 'Ιστοσελίδα')}</span><span>21</span></li>
+        <li><span>{L('Map', 'Χάρτης')}</span><span>21</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>{L('Recommend the places you trust. Count every guest you send.', 'Προτείνετε τα μέρη που εμπιστεύεστε. Μετρήστε κάθε επισκέπτη που στέλνετε.')}</h2>
+      <p>{L('Add the taverna down the road, the boat trip, the car hire. Guests see your recommendation with its offer and tap to call, open the website or find it on the map.',
+        'Προσθέστε την ταβέρνα στον δρόμο, την εκδρομή με σκάφος, την ενοικίαση αυτοκινήτων. Οι επισκέπτες βλέπουν την πρότασή σας με την προσφορά της και με ένα πάτημα καλούν, ανοίγουν την ιστοσελίδα ή τη βρίσκουν στον χάρτη.')}</p>
+      <p>{L('Thiradesk counts every tap, per business and per day, so you can show your partners exactly how many guests you sent their way.',
+        'Το Thiradesk μετρά κάθε πάτημα, ανά επιχείρηση και ανά μέρα, ώστε να δείχνετε στους συνεργάτες σας ακριβώς πόσους επισκέπτες τούς στείλατε.')}</p>
+    </div>
+  </div>
+</section>
+
+<Care />
+
+<Cta />
+</Base>

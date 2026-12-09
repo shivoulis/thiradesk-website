@@ -1,6 +1,13 @@
 ---
+import { langOf, path, picker } from '../i18n.js';
+const L = picker(langOf(Astro.url));
+const lang = langOf(Astro.url);
 interface Props { title?: string; text?: string }
-const { title = 'See it with your own rooms', text = 'Tell us about your property and we’ll get back to you to arrange a demo. Or open the live demo on your phone right now.' } = Astro.props;
+const {
+  title = L('See it with your own rooms', 'Δείτε το με τα δικά σας δωμάτια'),
+  text = L('Tell us about your property and we’ll get back to you to arrange a demo. Or open the live demo on your phone right now.',
+    'Πείτε μας για το κατάλυμά σας και θα σας καλέσουμε να κανονίσουμε ένα demo. Ή ανοίξτε το ζωντανό demo στο κινητό σας τώρα.'),
+} = Astro.props;
 ---
 <section class="cta">
   <div class="wrap cta-grid">
@@ -9,8 +16,8 @@ const { title = 'See it with your own rooms', text = 'Tell us about your propert
       <p>{text}</p>
     </div>
     <div class="actions">
-      <a class="btn btn-main btn-big" href="/contact/?topic=demo" data-umami-event="Book a demo" data-umami-event-from="cta band">Book a demo</a>
-      <a class="btn btn-line btn-big" href="/demo/" data-umami-event="Live demo page" data-umami-event-from="cta band">Try the live demo</a>
+      <a class="btn btn-main btn-big" href={path(lang, '/contact/?topic=demo')} data-umami-event="Book a demo" data-umami-event-from="cta band">{L('Book a demo', 'Κλείστε demo')}</a>
+      <a class="btn btn-line btn-big" href={path(lang, '/demo/')} data-umami-event="Live demo page" data-umami-event-from="cta band">{L('Try the live demo', 'Δοκιμάστε το demo')}</a>
     </div>
   </div>
 </section>
