@@ -1,0 +1,179 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroArt from '../../components/HeroArt.astro';
+import Phone from '../../components/Phone.astro';
+import Frame from '../../components/Frame.astro';
+import Cta from '../../components/Cta.astro';
+import checkin from '../../assets/screens/checkin-scanned.png';
+import gHome from '../../assets/screens/g-home.png';
+import gRequests from '../../assets/screens/g-requests.png';
+import gMenu from '../../assets/screens/g-menu.png';
+import gServices from '../../assets/screens/g-services.png';
+import gGuide from '../../assets/screens/g-guide.png';
+import aInbox from '../../assets/screens/a-inbox.png';
+import dOverview from '../../assets/screens/d-overview.png';
+---
+<Base title="Features: guest app, requests and online check-in | Thiradesk"
+  description="Everything Thiradesk does: Wi-Fi and house info, requests, room service, chat, online check-in with passport scanning, local guide, alerts, arrivals and reports."
+  crumb="Features">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Everything a stay needs, on two phones</h1>
+      <p class="lead">From the online check-in to the thank-you after check-out, here's what your guests see, and what arrives on your side.</p>
+      <div class="actions">
+        <a class="btn btn-main btn-big" href="/contact/?topic=demo">Book a demo</a>
+        <a class="btn btn-line btn-big" href="/demo/">Try the live demo</a>
+      </div>
+    </div>
+    <HeroArt small screen={checkin} ping={{ title: 'Villa Alati: checked in online', text: 'James Taylor, passport read on his phone.' }} />
+  </div>
+</section>
+
+<section class="stay" id="guests">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>A whole stay, on the guest's phone</h2>
+      <p>Nothing to install. Guests scan the card in their room, or tap the link you send, and it opens in their browser in English, Greek, German, Italian or French.</p>
+    </header>
+    <ol class="timeline">
+      <li class="moment">
+        <div class="moment-text">
+          <p class="when">Before they arrive</p>
+          <h3>Online check-in, passport read on their phone</h3>
+          <p>A link goes out a few days before arrival. Guests fill in their details and scan their passport or ID with the camera. The details are read on their own phone and no copy of the document is kept.</p>
+          <p>You see who has checked in, whose details were scanned or typed, and any name that doesn't match the booking. House rules are accepted at the same time.</p>
+        </div>
+        <Phone src={checkin} alt="Online check-in for Kyma Villas: passport details read from the document and filled in" />
+      </li>
+      <li class="moment">
+        <div class="moment-text">
+          <p class="when">On arrival</p>
+          <h3>The Wi&#8209;Fi and the house, on one screen</h3>
+          <p>The Wi&#8209;Fi password with a copy button, check-out time, how the hot water works, where the bins go. Write it once and it answers the same questions every day, for every guest.</p>
+        </div>
+        <Phone src={gHome} alt="The Kyma Villas guest app home: welcome, Wi-Fi details and the main sections" />
+      </li>
+      <li class="moment moment-wide">
+        <div class="moment-text">
+          <p class="when">During the stay</p>
+          <h3>Requests, orders and bookings in one tap</h3>
+          <p>Extra towels, a cleaning, something broken. Breakfast to the room or drinks to the sunbed. A transfer, a massage or a boat for the day, at your prices.</p>
+          <p>For anything else, guests message you right in the app, or on WhatsApp if they prefer.</p>
+        </div>
+        <div class="trio">
+          <Phone src={gRequests} alt="Quick requests: extra towels, cleaning, beach towels, barbecue charcoal" width={220} />
+          <Phone src={gMenu} alt="Hotel Galazio pool bar menu with prices and add buttons" width={220} />
+          <Phone src={gServices} alt="Services and experiences with prices: airport transfer, car rental, private chef" width={220} />
+        </div>
+      </li>
+      <li class="moment">
+        <div class="moment-text">
+          <p class="when">Out and about</p>
+          <h3>Your local guide, with the places you trust</h3>
+          <p>Your beaches, tavernas and walks, with photos and a map link. Mark the businesses you know as recommended and add an offer for your guests: they call, book or find them with one tap.</p>
+        </div>
+        <Phone src={gGuide} alt="Local guide with two recommended businesses and their offers for guests" />
+      </li>
+      <li class="moment moment-last">
+        <div class="moment-text">
+          <p class="when">Going home</p>
+          <h3>A thank-you, and a review</h3>
+          <p>Guests can rate their stay in the app at any time, so a low rating reaches you while they're still there. After check-out, an email thanks them and asks for a review on your Google page.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="desk" id="team">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>Meanwhile, at the desk</h2>
+      <p>Every request lands on your phone with a sound, and on the computer at reception. If nobody answers in five minutes, Thiradesk alerts you again. After fifteen, it emails you as well.</p>
+    </header>
+    <div class="desk-shots">
+      <Frame src={dOverview} alt="The Thiradesk panel on a computer: Hotel Galazio's overview with open requests, arrivals and ratings" class="screen" />
+      <Phone src={aInbox} alt="The request inbox on a phone: a new request for beach towels from Villa Elia" class="phone-desk" width={270} />
+    </div>
+    <ul class="perks">
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5v3.2L5 15.5h14l-1.5-3.3V9A5.5 5.5 0 0 0 12 3.5zM9.5 18.5a2.5 2.5 0 0 0 5 0"/></svg>
+        <h3>Requests you can't miss</h3>
+        <p>Phone alerts, a sound at reception, Telegram if you like it. Reminders keep coming until someone answers.</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg>
+        <h3>Share the work, or don't</h3>
+        <p>Let reception handle everything, or send towels to housekeeping and the leak to maintenance. Each person sees their own list.</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16 7.5l2.5 2.5M18.5 5l2 2"/></svg>
+        <h3>Arrivals at a glance</h3>
+        <p>Who has checked in online, whose passport was read, whose name doesn't match the booking, and who has arrived.</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        <h3>Bookings arrive by themselves</h3>
+        <p>Add the calendar link from Airbnb, Booking.com or Vrbo, and new bookings appear as arrivals. Early check-in and late check-out are set per booking.</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h15A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5H10L5.5 20v-3.5h-1A1.5 1.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M7.5 9h9M7.5 12h6"/></svg>
+        <h3>Messages in any language</h3>
+        <p>Guests write in their own language. One tap shows you the translation and helps you answer in theirs.</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8M7 17H4.5A1.5 1.5 0 0 1 3 15.5v-6A1.5 1.5 0 0 1 4.5 8h15A1.5 1.5 0 0 1 21 9.5v6a1.5 1.5 0 0 1-1.5 1.5H17"/><path d="M7 13.5h10v7H7z"/></svg>
+        <h3>Orders print in the kitchen</h3>
+        <p>Room service and pool-bar orders can print on a low-cost ticket printer at the bar or kitchen, as well as reaching your phone.</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17M7 16.5V12M12 16.5V7M17 16.5v-6"/></svg>
+        <h3>A report every month</h3>
+        <p>Requests and how fast you answered, chats, ratings, check-ins and recommendations, ready to print or save as a PDF.</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+        <h3>On your home screen</h3>
+        <p>The panel installs like an app on your phone, in English or Greek. Nothing to buy: the phones you have are enough.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="partners" id="partners">
+  <div class="wrap partners-grid">
+    <div class="tally" aria-label="Example from the demo: 63 taps on recommended places in 30 days">
+      <p class="tally-number">63</p>
+      <p class="tally-label">taps on recommended places in the last 30 days, at one demo villa business</p>
+      <ul class="tally-rows">
+        <li><span>Call</span><span>21</span></li>
+        <li><span>Website</span><span>21</span></li>
+        <li><span>Map</span><span>21</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Recommend the places you trust. Count every guest you send.</h2>
+      <p>Add the taverna down the road, the boat trip, the car hire. Guests see your recommendation with its offer and tap to call, open the website or find it on the map.</p>
+      <p>Thiradesk counts every tap, per business and per day, so you can show your partners exactly how many guests you sent their way.</p>
+    </div>
+  </div>
+</section>
+
+<section class="care">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>Your guests' details, handled with care</h2>
+    </header>
+    <ul class="care-list">
+      <li><h3>No passport copies</h3><p>The document is read on the guest's phone. Only the details the law asks for are saved, and they're encrypted.</p></li>
+      <li><h3>A room's code is its guest's</h3><p>Each room's QR code belongs to the guest staying there, from check-in time to check-out time.</p></li>
+      <li><h3>Hosted in the EU</h3><p>With encrypted backups every night, kept in more than one place.</p></li>
+      <li><h3>Your data stays yours</h3><p>Ask for a full export of your business's data whenever you want it.</p></li>
+    </ul>
+  </div>
+</section>
+
+<Cta />
+</Base>

@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site.js';
+// Fill these two in before going live: they show highlighted until then.
+const COMPANY = '';
+const ADDRESS = '';
+---
+<Base title="Privacy policy | Thiradesk"
+  description="How Thiradesk handles the details you send us, and the details of guests at the properties that use it."
+  crumb="Privacy">
+<section class="page">
+  <div class="wrap">
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated: 9 December 2026</p>
+
+    <h2>Who we are</h2>
+    <p>Thiradesk is run by {COMPANY || <span class="todo">[company or trading name]</span>}, {ADDRESS || <span class="todo">[postal address]</span>}. For anything about your data, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+    <h2>This website</h2>
+    <p>This website sets no cookies, uses no analytics or advertising tools, and loads nothing from other companies: its fonts and pictures are served from our own server. Like any web server, it briefly keeps technical logs (such as IP addresses and the pages asked for) to keep the site running and secure.</p>
+
+    <h2>When you contact us or book a demo</h2>
+    <p>When you send the contact form or email us, we receive what you write: your name, email, phone number if you give it, your business's name, type, size and country, and your message.</p>
+    <ul>
+      <li><strong>Why:</strong> to answer you and arrange a demo, and, if you become a customer, to set up your account. The legal basis is the steps you ask us to take before a possible contract, and our legitimate interest in answering business enquiries.</li>
+      <li><strong>Where:</strong> your message is stored on the Thiradesk servers in the European Union and sent to our mailbox through our email provider.</li>
+      <li><strong>How long:</strong> up to 24 months after our last contact, unless you become a customer. You can ask us to delete it sooner at any time.</li>
+      <li><strong>Who else:</strong> nobody. We don't sell or share your details, and we don't add you to a mailing list.</li>
+    </ul>
+
+    <h2>Guests of the properties that use Thiradesk</h2>
+    <p>When a hotel, villa or rooms business uses Thiradesk, that business decides what it asks its guests and is responsible for their data. We store and process it on the business's behalf, under a data processing agreement with them.</p>
+    <ul>
+      <li>Passports and ID cards are read on the guest's own phone during online check-in. No photo or copy of the document is sent or kept: only the details the law asks for are saved, and they're encrypted.</li>
+      <li>Data is kept on servers in the European Union, with encrypted backups every night in more than one place.</li>
+      <li>Guests who want to see, correct or delete their details should contact the property where they stayed. We help the property answer.</li>
+    </ul>
+
+    <h2>Your rights</h2>
+    <p>You can ask to see the details we hold about you, correct them, delete them, or object to how we use them, and you can ask for a copy to take elsewhere. Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we'll answer within one month. If you're unhappy with our answer, you can complain to the data protection authority where you live.</p>
+
+    <h2>Changes</h2>
+    <p>If we change this policy, we'll update this page and the date at the top.</p>
+  </div>
+</section>
+</Base>

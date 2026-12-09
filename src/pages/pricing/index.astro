@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Plans from '../../components/Plans.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { SITE, PLANS, faqFor } from '../../data/site.js';
+
+const questions = faqFor('pricing');
+const schema = [{
+  '@type': 'Product', name: 'Thiradesk', brand: { '@id': `${SITE.url}/#org` },
+  description: 'Guest app and front desk for villas, rooms to let and small hotels.',
+  offers: PLANS.map((p) => ({ '@type': 'Offer', name: p.name, price: String(p.price), priceCurrency: 'EUR', url: `${SITE.url}/pricing/` })),
+}];
+---
+<Base title="Pricing: free, then from €49 a month | Thiradesk"
+  description="Thiradesk is free for one property's guest guide. Pro is €49 a month for up to 10 villas or rooms, Hotel is €99 a month for up to 30 rooms. Everything included."
+  crumb="Pricing" schema={schema}>
+
+<section class="head-plain">
+  <div class="wrap">
+    <h1>Simple prices</h1>
+    <p class="lead">Start free with one property's guest guide. When you want requests, chat and online check-in, every feature is included in both paid plans: you only choose by size.</p>
+  </div>
+</section>
+
+<section class="pricing pricing-top">
+  <div class="wrap">
+    <Plans />
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap faq-grid">
+    <h2>Questions about prices</h2>
+    <div>
+      <Faq items={questions} group="faq-pricing" />
+      <p class="all"><a href="/faq/">All questions</a></p>
+    </div>
+  </div>
+</section>
+
+<Cta />
+</Base>

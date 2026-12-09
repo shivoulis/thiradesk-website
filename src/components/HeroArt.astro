@@ -1,0 +1,27 @@
+---
+// The logo staged as a scene: the sun rises over the horizon behind a real phone screen, with the
+// logo's two gaps (horizon and reflection) at the logo's own proportions. Then a request arrives.
+import Phone from './Phone.astro';
+import type { ImageMetadata } from 'astro';
+interface Props { screen: ImageMetadata; ping: { title: string; text: string }; small?: boolean }
+const { screen, ping, small = false } = Astro.props;
+const id = small ? 'g2' : 'g1';
+---
+<div class:list={['hero-art', { small }]} aria-hidden="true">
+  <svg class="sun" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <mask id={`gaps-${id}`}><rect width="640" height="640" fill="#fff"/><rect y="291" width="640" height="58" fill="#000"/><rect y="447" width="640" height="40" fill="#000"/></mask>
+      <clipPath id={`sky-${id}`}><rect width="640" height="320"/></clipPath>
+    </defs>
+    <g mask={`url(#gaps-${id})`}>
+      <g clip-path={`url(#sky-${id})`}><circle class="sun-disc" cx="320" cy="320" r="300" fill="#E0662F"/></g>
+      <path d="M20 320a300 300 0 0 0 600 0z" fill="#1F57A4"/>
+    </g>
+  </svg>
+  <Phone src={screen} alt="" class="phone-hero" eager />
+  <div class="ping">
+    <img src="/img/thiradesk-app-icon.svg" alt="" width="36" height="36">
+    <div><strong>{ping.title}</strong><span>{ping.text}</span></div>
+    <time>now</time>
+  </div>
+</div>

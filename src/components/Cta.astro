@@ -1,0 +1,16 @@
+---
+interface Props { title?: string; text?: string }
+const { title = 'See it with your own rooms', text = 'Tell us about your property and we’ll get back to you to arrange a demo. Or open the live demo on your phone right now.' } = Astro.props;
+---
+<section class="cta">
+  <div class="wrap cta-grid">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-main btn-big" href="/contact/?topic=demo">Book a demo</a>
+      <a class="btn btn-line btn-big" href="/demo/">Try the live demo</a>
+    </div>
+  </div>
+</section>

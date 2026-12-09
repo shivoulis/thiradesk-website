@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Phone from '../components/Phone.astro';
+import RoomCard from '../components/RoomCard.astro';
+import Plans from '../components/Plans.astro';
+import Cta from '../components/Cta.astro';
+import { SITE, PLANS } from '../data/site.js';
+import gHome from '../assets/screens/g-home.png';
+import gRequests from '../assets/screens/g-requests.png';
+import aInbox from '../assets/screens/a-inbox.png';
+import villaScene from '../assets/scenes/path-to-chapel.jpg';
+import hotelScene from '../assets/scenes/hotel-beach.jpg';
+
+const schema = [{
+  '@type': 'SoftwareApplication', name: 'Thiradesk', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Android, iOS',
+  description: 'Guest app and front desk for villas, rooms to let and small hotels: Wi-Fi and house info, requests, room service, chat, online check-in with passport scanning and a local guide.',
+  publisher: { '@id': `${SITE.url}/#org` },
+  offers: PLANS.map((p) => ({ '@type': 'Offer', name: p.name, price: String(p.price), priceCurrency: 'EUR' })),
+}, { '@type': 'WebSite', name: 'Thiradesk', url: `${SITE.url}/` }];
+---
+<Base title="Thiradesk: the guest app and front desk for villas and hotels"
+  description="A QR code in every room: guests get Wi-Fi, house info, requests, room service, chat and online check-in in their own language. You get every request on your phone."
+  schema={schema}>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Your front desk, in every guest's pocket.</h1>
+      <p class="lead">Thiradesk puts a QR code in every room and villa. Guests scan it for the Wi&#8209;Fi, house info, requests, room service, chat and online check-in, in their own language, with nothing to download. Every request reaches your phone, and none gets lost.</p>
+      <div class="actions">
+        <a class="btn btn-main btn-big" href="/contact/?topic=demo">Book a demo</a>
+        <a class="btn btn-line btn-big" href="/demo/">Try the live demo</a>
+      </div>
+      <ul class="facts">
+        <li>Free for one property</li>
+        <li>Works on any phone</li>
+        <li>Guests in five languages</li>
+      </ul>
+    </div>
+    <HeroArt screen={gHome} ping={{ title: 'Villa Elia: Beach towels', text: '“Two please, we’re going to the cove.”' }} />
+  </div>
+</section>
+
+<section class="pain">
+  <div class="wrap pain-grid">
+    <h2>Guests ask the same ten things. At midnight. On five different apps.</h2>
+    <div>
+      <p>The Wi&#8209;Fi password, the pool hours, two more towels, a taxi at six. Some write on WhatsApp, some on Airbnb, some knock on the door. You answer the same questions every day, a request on a sticky note gets forgotten, and you're never quite off duty.</p>
+      <p><strong>Thiradesk gives all of it one place:</strong> the guest's phone on one side, yours on the other.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tour">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>One app, two sides</h2>
+      <p>Guests get a simple app for their stay. You and your team get every request, message and arrival in one place.</p>
+    </header>
+    <div class="tour-grid">
+      <div class="side">
+        <div>
+          <h3>For your guests</h3>
+          <ul class="ticks">
+            <li>The Wi&#8209;Fi and everything about the house</li>
+            <li>Requests, room service and bookings in one tap</li>
+            <li>Chat in their language, or on WhatsApp</li>
+            <li>Online check-in with a passport scan</li>
+            <li>Your local guide, with the places you trust</li>
+          </ul>
+          <a class="more" href="/features/#guests">What guests see</a>
+        </div>
+        <Phone src={gRequests} alt="Quick requests in the guest app: extra towels, cleaning, beach towels" width={210} />
+      </div>
+      <div class="side side-dark">
+        <div>
+          <h3>For you and your team</h3>
+          <ul class="ticks">
+            <li>Every request on your phone, with a sound</li>
+            <li>Reminders until someone answers</li>
+            <li>Arrivals and check-ins at a glance</li>
+            <li>Bookings from Airbnb, Booking.com and Vrbo</li>
+            <li>A report every month</li>
+          </ul>
+          <a class="more" href="/features/#team">What you see</a>
+        </div>
+        <Phone src={aInbox} alt="The request inbox on the owner's phone: a new request for beach towels" width={210} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="made">
+  <div class="wrap made-grid">
+    <a class="made-card" href="/villas/">
+      <Image src={villaScene} alt="" widths={[600, 1200]} sizes="(max-width: 760px) 100vw, 560px" loading="lazy" />
+      <div>
+        <h3>Villas, holiday homes and rooms to let</h3>
+        <p>For hosts who aren't on site: answers before guests ask, online check-in, and every booking platform in one list.</p>
+        <span class="go">Thiradesk for villas</span>
+      </div>
+    </a>
+    <a class="made-card" href="/hotels/">
+      <Image src={hotelScene} alt="" widths={[600, 1200]} sizes="(max-width: 760px) 100vw, 560px" loading="lazy" />
+      <div>
+        <h3>Small hotels</h3>
+        <p>Room service and pool-bar orders, requests handed to the right person, and reception seeing the whole hotel.</p>
+        <span class="go">Thiradesk for hotels</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="care">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>Your guests' details, handled with care</h2>
+    </header>
+    <ul class="care-list">
+      <li><h3>No passport copies</h3><p>The document is read on the guest's phone. Only the details the law asks for are saved, and they're encrypted.</p></li>
+      <li><h3>A room's code is its guest's</h3><p>Each room's QR code belongs to the guest staying there, from check-in time to check-out time.</p></li>
+      <li><h3>Hosted in the EU</h3><p>With encrypted backups every night, kept in more than one place.</p></li>
+      <li><h3>Your data stays yours</h3><p>Ask for a full export of your business's data whenever you want it.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="live">
+  <div class="wrap live-grid">
+    <div>
+      <h2>See it on your own phone</h2>
+      <p>Scan the card to open Kyma Villas, a demo business with five villas on Naxos. Look around, ask for towels, send a message. It's the real app with made-up guests, and it resets every night.</p>
+      <p class="live-mobile"><a class="btn btn-main btn-big" href={SITE.demo.villas} rel="noopener">Open the Kyma Villas demo</a></p>
+      <p class="live-alt">Running a hotel? <a href="/demo/">Try Hotel Galazio too</a>, a 20-room demo with room service and a pool bar.</p>
+    </div>
+    <RoomCard place="Kyma Villas" room="Villa Avra" qr="/img/qr-kyma.svg" href={SITE.demo.villas} />
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>Simple prices</h2>
+      <p>Start free with one property. <a href="/pricing/">See everything that's included</a>.</p>
+    </header>
+    <Plans full={false} />
+  </div>
+</section>
+
+<Cta />
+</Base>

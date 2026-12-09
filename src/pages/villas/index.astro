@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroArt from '../../components/HeroArt.astro';
+import Phone from '../../components/Phone.astro';
+import Frame from '../../components/Frame.astro';
+import Plans from '../../components/Plans.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { faqFor } from '../../data/site.js';
+import gHome from '../../assets/screens/g-home.png';
+import gInfo from '../../assets/screens/g-info.png';
+import checkin from '../../assets/screens/checkin-scanned.png';
+import aStays from '../../assets/screens/a-stays.png';
+import dvStays from '../../assets/screens/dv-stays.png';
+import gServices from '../../assets/screens/g-services.png';
+import gGuide from '../../assets/screens/g-guide.png';
+import aAade from '../../assets/screens/a-aade.png';
+
+const questions = faqFor('villas');
+const schema = [{ '@type': 'FAQPage', mainEntity: questions.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) }];
+---
+<Base title="Guest app for villas and holiday rentals | Thiradesk"
+  description="A digital guidebook, requests, chat and online check-in with passport scanning for villas, holiday homes and rooms to let. Every guest message on your phone."
+  crumb="For villas" schema={schema}>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="crumb"><a href="/features/">Thiradesk</a> for villas</p>
+      <h1>The guest app for villas and holiday homes</h1>
+      <p class="lead">There's no front desk at a villa, and you can't be everywhere. Thiradesk answers your guests' questions, takes their requests and checks them in online, and every message reaches your phone wherever you are.</p>
+      <div class="actions">
+        <a class="btn btn-main btn-big" href="/contact/?topic=demo&plan=pro">Book a demo</a>
+        <a class="btn btn-line btn-big" href="/demo/">Try the villa demo</a>
+      </div>
+      <ul class="facts">
+        <li>Villas, apartments and rooms to let</li>
+        <li>Airbnb, Booking.com and Vrbo bookings</li>
+      </ul>
+    </div>
+    <HeroArt small screen={gHome} ping={{ title: 'Villa Elia: Beach towels', text: '“Two please, we’re going to the cove.”' }} />
+  </div>
+</section>
+
+<section class="rows">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <h2>Answers before guests ask</h2>
+        <p>How to get in, the Wi&#8209;Fi, the pool hours, the hot water, the barbecue, where the bins go and when the supermarket closes. Write it once in your panel and every guest finds it in their own language, at any hour, without calling you.</p>
+        <ul class="ticks">
+          <li>The Wi&#8209;Fi password with a copy button</li>
+          <li>Check-in and check-out times, and your house rules</li>
+          <li>Each villa gets its own QR card to print</li>
+        </ul>
+      </div>
+      <Phone src={gInfo} alt="The house information page: check-in and check-out times, Wi-Fi, how to get into the villa, pool, hot water, barbecue" />
+    </div>
+
+    <div class="row flip">
+      <div class="pair">
+        <Phone src={checkin} alt="Online check-in with the passport details read from the document" width={230} />
+        <Phone src={aStays} alt="Arrivals in the owner's panel: checked in, ID scanned and arrived" width={230} />
+      </div>
+      <div>
+        <h2>Check-in done before they land</h2>
+        <p>A few days before arrival, guests get a link to check in online. They scan their passport with the phone's camera, the details are read on their phone, and no copy of the document is kept. House rules are accepted at the same time.</p>
+        <p>In Arrivals you see who has checked in, whose passport was read, and any name that doesn't match the booking, before the car pulls up.</p>
+      </div>
+    </div>
+
+    <div class="row wide">
+      <div>
+        <h2>Every platform's bookings in one list</h2>
+        <p>Paste each villa's calendar link from Airbnb, Booking.com or Vrbo, and new bookings appear in Arrivals by themselves, with date changes and cancellations kept up to date. Send the check-in link by email or WhatsApp with one tap.</p>
+        <p>Each villa's QR code belongs to the guests staying there, from check-in time to check-out time, so a request from Villa Elia always comes from the people in Villa Elia.</p>
+      </div>
+      <Frame src={dvStays} alt="Arrivals on a computer: bookings with check-in status, ID scanned, and buttons to send the check-in link by WhatsApp or email" />
+    </div>
+
+    <div class="row">
+      <div>
+        <h2>Sell the extras guests want anyway</h2>
+        <p>A private chef on the terrace, an airport transfer, a boat for the day, groceries in the fridge before they arrive, a late check-out. List them at your prices; guests book from their phone and you confirm.</p>
+      </div>
+      <Phone src={gServices} alt="Services and experiences for Kyma Villas: airport transfer, car rental and a private chef, with prices" />
+    </div>
+
+    <div class="row flip">
+      <Phone src={gGuide} alt="The local guide with a recommended taverna and sea-kayak company, each with an offer for Kyma Villas guests" />
+      <div>
+        <h2>A local guide that works for you</h2>
+        <p>Your favourite beaches, walks and tavernas, with photos and maps. Recommend the businesses you trust and add an offer for your guests. Thiradesk counts every call, website visit and map tap, so you can show your partners how many guests you send them.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <h2>Hosting in Greece? The AADE paperwork, ready.</h2>
+        <p>Private hosts in Greece must declare every short stay in the AADE registry by the 20th of the following month. Thiradesk lists the stays that are ready, works out the climate fee, VAT, municipal tax and the net amount, and puts every value next to a copy button. You file on AADE's site with the work already done.</p>
+        <p><a href="/faq/#greece">More about the AADE declarations</a></p>
+      </div>
+      <Phone src={aAade} alt="AADE declarations ready to submit, with copy buttons for each field" />
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>Prices for villas</h2>
+      <p>Start free with your guest guide. Pro covers up to 10 villas, apartments or rooms, with everything included.</p>
+    </header>
+    <Plans full={false} />
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap faq-grid">
+    <h2>Questions villa owners ask</h2>
+    <div>
+      <Faq items={questions} group="faq-villas" />
+      <p class="all"><a href="/faq/">All questions</a></p>
+    </div>
+  </div>
+</section>
+
+<Cta title="See it with your own villas" />
+</Base>

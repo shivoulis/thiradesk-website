@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroArt from '../../components/HeroArt.astro';
+import Phone from '../../components/Phone.astro';
+import Frame from '../../components/Frame.astro';
+import Plans from '../../components/Plans.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { faqFor } from '../../data/site.js';
+import hHome from '../../assets/screens/h-home.png';
+import gMenu from '../../assets/screens/g-menu.png';
+import hReception from '../../assets/screens/h-inbox-reception.png';
+import dInbox from '../../assets/screens/d-inbox.png';
+import hServices from '../../assets/screens/h-services.png';
+import hReport from '../../assets/screens/h-report.png';
+import hStays from '../../assets/screens/h-stays.png';
+import checkin from '../../assets/screens/checkin-scanned.png';
+
+const questions = faqFor('hotels');
+const schema = [{ '@type': 'FAQPage', mainEntity: questions.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) }];
+---
+<Base title="Hotel guest app with room service ordering | Thiradesk"
+  description="Room service and pool-bar orders, guest requests sent to the right team, chat in five languages and online check-in, for small hotels. From €99 a month."
+  crumb="For hotels" schema={schema}>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="crumb"><a href="/features/">Thiradesk</a> for hotels</p>
+      <h1>The guest app for small hotels</h1>
+      <p class="lead">Guests order breakfast to the room and drinks to the sunbed, ask for towels or a wake-up call, and book the spa, all from the QR code in their room. Each request reaches the right person on your team, and reception sees the whole hotel.</p>
+      <div class="actions">
+        <a class="btn btn-main btn-big" href="/contact/?topic=demo&plan=hotel">Book a demo</a>
+        <a class="btn btn-line btn-big" href="/demo/">Try the hotel demo</a>
+      </div>
+      <ul class="facts">
+        <li>Up to 30 rooms from €99 a month</li>
+        <li>Works on the phones your team has</li>
+      </ul>
+    </div>
+    <HeroArt small screen={hHome} ping={{ title: 'Room 108: Order, €19.00', text: 'Club sandwich, two freddo espresso. “No tomato, please.”' }} />
+  </div>
+</section>
+
+<section class="rows">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <h2>Room service without the phone ringing</h2>
+        <p>Your menu with prices, sorted into breakfast, food, drinks and kids' dishes, with vegetarian and local dishes marked. Guests add to their order and send it from the room or the sunbed, with a note for the kitchen.</p>
+        <ul class="ticks">
+          <li>Orders reach reception and your phone with a sound</li>
+          <li>They can also print on a low-cost ticket printer at the kitchen or bar</li>
+          <li>A QR code at the pool bar, so poolside orders say where they come from</li>
+        </ul>
+      </div>
+      <Phone src={gMenu} alt="The pool-bar menu in the guest app: breakfast, food and drinks with prices and add buttons" />
+    </div>
+
+    <div class="row flip">
+      <Phone src={hReception} alt="Reception's inbox on a phone, with their own list under Mine and a new request for extra towels from room 204" />
+      <div>
+        <h2>Every request to the right person</h2>
+        <p>Let reception handle everything, or hand requests out: towels to housekeeping, the dripping air conditioner to maintenance. Each person sees their own list on their own phone.</p>
+        <p>If a request is still waiting after five minutes, Thiradesk alerts the team again. After fifteen, it emails you too. Nothing sits forgotten on a note at the desk.</p>
+      </div>
+    </div>
+
+    <div class="row wide">
+      <div>
+        <h2>Reception sees the whole hotel</h2>
+        <p>On the computer at the desk, the inbox shows every open request, order and booking with its room, the guest's note and the guest's language. Today's arrivals, unread chats and ratings are one click away.</p>
+        <p>Guests write in their own language; one tap shows the translation and helps you answer in theirs.</p>
+      </div>
+      <Frame src={dInbox} alt="The Hotel Galazio inbox on a computer: new requests and orders with rooms, notes and buttons to take them" />
+    </div>
+
+    <div class="row">
+      <div>
+        <h2>Sell the spa, transfers and upgrades</h2>
+        <p>A massage for two, an airport transfer, a scooter for the day, a sunset cruise, an upgrade to a sea-view room. Guests see them with your prices and book a date and time from their phone.</p>
+      </div>
+      <Phone src={hServices} alt="Hotel Galazio services: relaxing massage, massage for two and airport transfer with prices and Book buttons" />
+    </div>
+
+    <div class="row flip">
+      <div class="pair">
+        <Phone src={checkin} alt="Online check-in with the passport details read from the document" width={230} />
+        <Phone src={hStays} alt="Arrivals at Hotel Galazio: guests checked in online, ID scanned and arrived" width={230} />
+      </div>
+      <div>
+        <h2>Check-in done before the desk</h2>
+        <p>Guests check in online before they arrive and scan their passport with their phone. No copy of the document is kept. At the desk you see who's ready, so arrival is a key and a smile.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <h2>Hear about problems while guests are still there</h2>
+        <p>Guests can rate their stay in the app at any time, so a two-star rating about a noisy air conditioner reaches you on day two, not in a review after they've left. After check-out, an email thanks them and asks for a review on your Google page.</p>
+        <p>Each month's report shows requests and how fast you answered, chats, ratings and check-ins, ready to print.</p>
+      </div>
+      <Phone src={hReport} alt="The monthly report for Hotel Galazio: requests, typical reply time, chats and ratings" />
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>Prices for hotels</h2>
+      <p>Hotel covers up to 30 rooms with everything included. Bigger, or more than one property? We'll put together a price.</p>
+    </header>
+    <Plans full={false} />
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap faq-grid">
+    <h2>Questions hoteliers ask</h2>
+    <div>
+      <Faq items={questions} group="faq-hotels" />
+      <p class="all"><a href="/faq/">All questions</a></p>
+    </div>
+  </div>
+</section>
+
+<Cta title="See it with your own rooms" />
+</Base>

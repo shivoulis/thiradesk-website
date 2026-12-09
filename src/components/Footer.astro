@@ -1,0 +1,25 @@
+---
+import { SITE } from '../data/site.js';
+---
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <img src="/img/thiradesk-lockup-reversed.svg" alt="Thiradesk" width="164" height="30" loading="lazy">
+      <p>{SITE.tagline}</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/features/">Features</a>
+      <a href="/villas/">For villas</a>
+      <a href="/hotels/">For hotels</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/demo/">Live demo</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+    <div>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <p class="small">© {new Date().getFullYear()} Thiradesk</p>
+    </div>
+  </div>
+</footer>

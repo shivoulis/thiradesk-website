@@ -1,0 +1,23 @@
+---
+import { PLANS, EVERYTHING } from '../data/site.js';
+interface Props { full?: boolean }
+const { full = true } = Astro.props;
+---
+<div class="plans">
+  {PLANS.map((p) => (
+    <article class:list={['plan', { 'plan-pick': p.pick }]}>
+      <h3>{p.name}</h3>
+      <p class="plan-for">{p.for}</p>
+      <p class="price"><span class="amount">€{p.price}</span>{p.price > 0 && <span class="per">a month</span>}</p>
+      <ul class="plan-list">{p.items.map((i) => <li>{i}</li>)}</ul>
+      <a class:list={['btn', p.pick ? 'btn-main' : 'btn-line']} href={`/contact/?topic=demo&plan=${p.id}`}>{p.cta}</a>
+    </article>
+  ))}
+</div>
+{full && (
+  <div class="everything">
+    <h3>Pro and Hotel include everything</h3>
+    <ul class="everything-list">{EVERYTHING.map((i) => <li>{i}</li>)}</ul>
+  </div>
+)}
+<p class="bigger">Prices are per month and exclude VAT. More than 30 rooms, or several properties? <a href="/contact/?plan=larger">Tell us about them</a> and we'll put together a price.</p>

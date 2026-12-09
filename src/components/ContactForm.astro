@@ -1,0 +1,56 @@
+---
+// Posts to the Thiradesk app (SITE.leadEndpoint). With JavaScript, js/site.js sends it and shows
+// the answer here; without it, the app redirects to /thanks/ or back here with ?error=...
+import { SITE } from '../data/site.js';
+---
+<form class="form" id="demo-form" method="post" action={SITE.leadEndpoint} data-endpoint={SITE.leadEndpoint} novalidate>
+  <p class="form-error" id="form-error" role="alert" hidden></p>
+  <label class="field field-plan"><span>What can we help with?</span>
+    <select name="topic">
+      <option value="demo">Book a demo</option>
+      <option value="question">A question</option>
+      <option value="other">Something else</option>
+    </select>
+  </label>
+  <div class="field-row">
+    <label class="field"><span>Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
+    <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+  </div>
+  <div class="field-row">
+    <label class="field"><span>Phone or WhatsApp <em>(optional)</em></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <label class="field"><span>Business name</span><input name="business" autocomplete="organization" required maxlength="160"></label>
+  </div>
+  <div class="field-row field-row-3">
+    <label class="field"><span>Type</span>
+      <select name="kind">
+        <option value="villas">Villas or homes</option>
+        <option value="rooms">Rooms to let</option>
+        <option value="hotel">Hotel</option>
+        <option value="other">Something else</option>
+      </select>
+    </label>
+    <label class="field"><span>Rooms or villas</span><input name="units" type="number" inputmode="numeric" min="1" max="5000"></label>
+    <label class="field"><span>Country</span><input name="country" autocomplete="country-name" maxlength="80"></label>
+  </div>
+  <label class="field"><span>Your message <em>(optional)</em></span><textarea name="message" rows="4" maxlength="2000"></textarea></label>
+  <label class="field field-plan"><span>Plan</span>
+    <select name="plan">
+      <option value="">Not sure yet</option>
+      <option value="free">Free</option>
+      <option value="pro">Pro</option>
+      <option value="hotel">Hotel</option>
+      <option value="larger">More than 30 rooms</option>
+    </select>
+  </label>
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label></div>
+  <input type="hidden" name="t" value="">
+  <input type="hidden" name="page" value="/contact/">
+  <div class="form-foot">
+    <button class="btn btn-main btn-big" type="submit">Send</button>
+    <p class="form-note">We use your details only to answer you. See our <a href="/privacy/">privacy policy</a>.</p>
+  </div>
+</form>
+<div class="form-done" id="form-done" hidden tabindex="-1">
+  <h3>Sent</h3>
+  <p id="form-done-text">Thanks. We have your message and will reply by email.</p>
+</div>

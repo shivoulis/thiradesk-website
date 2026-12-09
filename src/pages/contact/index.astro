@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { SITE } from '../../data/site.js';
+---
+<Base title="Contact Thiradesk and book a demo"
+  description="Book a Thiradesk demo or ask us a question about the guest app for villas, rooms and small hotels. Write to info@thiradesk.com or use the form."
+  crumb="Contact">
+
+<section class="head-plain">
+  <div class="wrap">
+    <h1>Contact us</h1>
+    <p class="lead">Book a demo, ask a question, or tell us about your property. We answer every message by email.</p>
+  </div>
+</section>
+
+<section class="contact book">
+  <div class="wrap book-grid">
+    <div class="contact-side">
+      <div class="block">
+        <h2>Email</h2>
+        <p><a class="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <div class="block">
+        <h2>Booking a demo</h2>
+        <p>Tell us how many rooms or villas you have and where. We'll arrange a time and show you Thiradesk with your own property set up.</p>
+      </div>
+      <div class="block">
+        <h2>Rather try it first?</h2>
+        <p><a href="/demo/">Open the live demo</a> on your phone and look around as a guest.</p>
+      </div>
+    </div>
+    <ContactForm />
+  </div>
+</section>
+</Base>

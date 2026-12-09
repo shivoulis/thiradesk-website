@@ -1,0 +1,15 @@
+---
+// The real A6 room card a property prints: the mark, the place, the room and the QR code.
+interface Props { place: string; room: string; qr: string; href: string }
+const { place, room, qr, href } = Astro.props;
+---
+<div class="card-stage">
+  <div class="room-card">
+    <img class="room-card-mark" src="/img/thiradesk-mark.svg" alt="" width="34" height="34">
+    <p class="room-card-place">{place}</p>
+    <p class="room-card-room">{room}</p>
+    <div class="room-card-qr"><img src={qr} alt={`QR code that opens the ${place} demo at ${href.replace('https://', '')}`} width="200" height="200" loading="lazy"></div>
+    <p class="room-card-line">Scan for Wi&#8209;Fi, requests and more</p>
+    <p class="room-card-line el" lang="el">Σκανάρετε για Wi&#8209;Fi, αιτήματα και άλλα</p>
+  </div>
+</div>

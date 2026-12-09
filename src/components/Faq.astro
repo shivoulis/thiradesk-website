@@ -1,0 +1,14 @@
+---
+// Questions as an accordion: opening one closes the others in the same group (the `name`
+// attribute does it in current browsers; js/site.js does it in older ones).
+interface Props { items: { q: string; a: string }[]; group: string }
+const { items, group } = Astro.props;
+---
+<div class="faq-list">
+  {items.map((i) => (
+    <details name={group}>
+      <summary>{i.q}</summary>
+      <p>{i.a}</p>
+    </details>
+  ))}
+</div>
