@@ -17,8 +17,8 @@ ErrorDocument 404 /404.html
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   Header always set Strict-Transport-Security "max-age=31536000"
-  # The only other address the site talks to is the app, for the demo form.
-  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://app.thiradesk.com; form-action 'self' https://app.thiradesk.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+  # The only other addresses the site talks to: the app (contact form) and Umami (visit counter).
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://analytics.makemyweb.co.uk; connect-src 'self' https://app.thiradesk.com https://analytics.makemyweb.co.uk; form-action 'self' https://app.thiradesk.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
 </IfModule>
 
 <IfModule mod_expires.c>

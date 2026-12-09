@@ -102,6 +102,7 @@
     }).then(function (res) {
       if (!res.ok) throw new Error(res.error || 'network');
       form.hidden = true;
+      if (window.umami) window.umami.track('Contact sent', { topic: data.topic || 'demo', plan: data.plan || 'none' });
       var first = data.name.split(' ')[0];
       doneText.textContent = data.topic === 'demo'
         ? 'Thanks, ' + first + '. We have your demo request and will reply to ' + data.email + ' to arrange it.'

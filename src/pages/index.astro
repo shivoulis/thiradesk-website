@@ -30,8 +30,8 @@ const schema = [{
       <h1>Your front desk, in every guest's pocket.</h1>
       <p class="lead">Thiradesk puts a QR code in every room and villa. Guests scan it for the Wi&#8209;Fi, house info, requests, room service, chat and online check-in, in their own language, with nothing to download. Every request reaches your phone, and none gets lost.</p>
       <div class="actions">
-        <a class="btn btn-main btn-big" href="/contact/?topic=demo">Book a demo</a>
-        <a class="btn btn-line btn-big" href="/demo/">Try the live demo</a>
+        <a class="btn btn-main btn-big" href="/contact/?topic=demo" data-umami-event="Book a demo" data-umami-event-from="home hero">Book a demo</a>
+        <a class="btn btn-line btn-big" href="/demo/" data-umami-event="Live demo page" data-umami-event-from="home hero">Try the live demo</a>
       </div>
       <ul class="facts">
         <li>Free for one property</li>
@@ -132,7 +132,7 @@ const schema = [{
     <div>
       <h2>See it on your own phone</h2>
       <p>Scan the card to open Kyma Villas, a demo business with five villas on Naxos. Look around, ask for towels, send a message. It's the real app with made-up guests, and it resets every night.</p>
-      <p class="live-mobile"><a class="btn btn-main btn-big" href={SITE.demo.villas} rel="noopener">Open the Kyma Villas demo</a></p>
+      <p class="live-mobile"><a class="btn btn-main btn-big" href={SITE.demo.villas} rel="noopener" data-umami-event="Open demo" data-umami-event-demo="villas">Open the Kyma Villas demo</a></p>
       <p class="live-alt">Running a hotel? <a href="/demo/">Try Hotel Galazio too</a>, a 20-room demo with room service and a pool bar.</p>
     </div>
     <RoomCard place="Kyma Villas" room="Villa Avra" qr="/img/qr-kyma.svg" href={SITE.demo.villas} />

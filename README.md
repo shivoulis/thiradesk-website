@@ -35,6 +35,14 @@ It posts to the Thiradesk app at `https://app.thiradesk.com/api/lead` (set in `s
 which keeps each message, emails it to info@thiradesk.com and lists it under Demo requests in the
 app's administrator panel. Buttons can pick the topic and plan: `/contact/?topic=demo&plan=pro`.
 
+## Visit counting (Umami)
+
+The Umami script is in `src/layouts/Base.astro` (self-hosted at analytics.makemyweb.co.uk) and only
+counts on thiradesk.com (`data-domains`), not on localhost or previews. Buttons with
+`data-umami-event` are counted as events: Book a demo (with where it was clicked), Live demo page,
+Open demo (villas or hotel), Choose plan, and Contact sent (from `public/js/site.js`, with the
+topic and plan).
+
 ## Deploy
 
 On xCloud, create a site from this repository: it recognises Astro (App type Node.js, Serving mode
@@ -42,7 +50,8 @@ Static build, Web root `dist`, build `npm run build`). Every push to `main` rebu
 
 `public/.htaccess` (https, www → thiradesk.com, caching, security headers and a strict
 Content-Security-Policy) applies on OpenLiteSpeed or Apache. Keep styles and scripts in files, not
-inline, or the policy will block them.
+inline, or the policy will block them. A new outside script or address must be added to the policy
+(Umami's is).
 
 ## Before going live
 
