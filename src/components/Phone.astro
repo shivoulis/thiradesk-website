@@ -1,11 +1,17 @@
 ---
-// A real app screen in a phone frame. Screens are 390×844 phone captures; Astro makes WebP copies
-// at the sizes a phone frame needs.
+// A real app screen in a phone frame. Screens are 390pt-wide phone captures with a status bar
+// on top; Astro makes WebP copies at the sizes a frame needs. The frame (rim, bezel, camera pill,
+// side buttons) is drawn in CSS, so it stays sharp at any size.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 interface Props { src: ImageMetadata; alt: string; eager?: boolean; class?: string; width?: number }
 const { src, alt, eager = false, class: cls = '', width = 300 } = Astro.props;
 ---
 <figure class:list={['phone', cls]}>
-  <Image src={src} alt={alt} widths={[width, width * 2]} sizes={`${width}px`} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} quality={80} />
+  <span class="key key-action" aria-hidden="true"></span>
+  <span class="key key-up" aria-hidden="true"></span>
+  <span class="key key-down" aria-hidden="true"></span>
+  <span class="key key-power" aria-hidden="true"></span>
+  <Image src={src} alt={alt} widths={[width, width * 2]} sizes={`${width}px`} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} quality={82} />
+  <span class="island" aria-hidden="true"></span>
 </figure>

@@ -124,11 +124,25 @@ figure { margin: 0; }
 .sun { position: absolute; width: min(600px, 112%); left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .sun-gaps rect { fill: #000; }
 .horizon { display: none; }
+/* A phone, drawn in CSS around a real screen: metal rim (gradient border), black bezel, the camera
+   pill and side buttons. Everything is in % of the phone's width, so it looks the same at any size.
+   (Margins in % are measured from the width, which is why the pill uses margin-top.) */
 .phone {
-  position: relative; width: 300px; max-width: 100%; aspect-ratio: 390 / 844; padding: 9px; border-radius: 46px;
-  background: var(--ink); box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 30px 60px -24px rgba(15, 39, 66, .45), 0 10px 24px -12px rgba(15, 39, 66, .3);
+  position: relative; width: 300px; max-width: 100%; padding: 3.4%;
+  border: 2.5px solid transparent; border-radius: 17% / 7.7%;
+  background:
+    linear-gradient(#060609, #060609) padding-box,
+    linear-gradient(150deg, #a49dab 0%, #4d4756 16%, #2a2630 40%, #5a5363 62%, #2a2630 80%, #8d8695 100%) border-box;
+  box-shadow: inset 0 0 0 1.5px #1c1922, 0 0 0 .5px rgba(0, 0, 0, .5),
+    0 46px 50px -38px rgba(15, 39, 66, .55), 0 18px 30px -18px rgba(15, 39, 66, .35);
 }
-.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 37px; background: var(--white); }
+.phone img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 891; object-fit: cover; object-position: top; border-radius: 14.5% / 6.4%; background: var(--white); }
+.phone .island { position: absolute; left: 50%; top: 0; margin-top: 5.6%; transform: translateX(-50%); width: 27%; aspect-ratio: 110 / 31; border-radius: 999px; background: #000; box-shadow: inset 0 0 0 1px #111; }
+.phone .key { position: absolute; width: 3px; background: linear-gradient(90deg, #77707f, #2d2933); }
+.phone .key-action { left: -5.5px; top: 17%; height: 3.8%; border-radius: 2px 0 0 2px; }
+.phone .key-up { left: -5.5px; top: 25%; height: 7%; border-radius: 2px 0 0 2px; }
+.phone .key-down { left: -5.5px; top: 34%; height: 7%; border-radius: 2px 0 0 2px; }
+.phone .key-power { right: -5.5px; top: 27%; height: 11%; border-radius: 0 2px 2px 0; background: linear-gradient(270deg, #77707f, #2d2933); }
 .phone-hero { position: absolute; left: 50%; top: 50%; width: clamp(230px, 22vw, 290px); transform: translate(-50%, -50%); }
 .ping {
   position: absolute; z-index: 2; left: max(0px, calc(50% - 320px)); top: 24%; width: 330px; display: grid; grid-template-columns: 36px 1fr auto; gap: .75rem; align-items: start;
@@ -187,8 +201,7 @@ figure { margin: 0; }
 .moment .phone { justify-self: end; }
 .moment-wide { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
-.trio .phone { width: 100%; padding: 7px; border-radius: 34px; }
-.trio .phone img { border-radius: 28px; }
+.trio .phone { width: 100%; }
 .trio .phone:nth-child(2) { transform: translateY(-28px); }
 .moment-last { padding-bottom: 0; grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 860px) {
@@ -210,7 +223,7 @@ figure { margin: 0; }
 .screen { border-radius: 16px; padding: 8px; background: #1C3554; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6); }
 .screen-bar { display: none; }
 .screen img { border-radius: 10px; width: 100%; height: auto; }
-.phone-desk { position: absolute; right: 0; bottom: -40px; width: clamp(170px, 21vw, 270px); background: #071629; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7); }
+.phone-desk { position: absolute; right: 0; bottom: -40px; width: clamp(170px, 21vw, 270px); }
 .perks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px var(--gap); }
 .perks li { border-top: 1px solid rgba(244, 240, 233, .18); padding-top: 1.25rem; }
 .perks h3 { margin: .9rem 0 .5rem; font-size: 1.15rem; }
@@ -220,8 +233,7 @@ figure { margin: 0; }
 @media (max-width: 560px) {
   .perks { grid-template-columns: 1fr; gap: 28px; }
   .desk-shots { padding-right: 0; padding-bottom: 150px; }
-  .phone-desk { bottom: 0; right: 8px; width: 160px; padding: 6px; border-radius: 28px; }
-  .phone-desk img { border-radius: 23px; }
+  .phone-desk { bottom: 0; right: 8px; width: 160px; }
 }
 
 /* ---------- Greece ---------- */
@@ -392,8 +404,7 @@ figure { margin: 0; }
 .tour-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .side { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 24px; align-items: start; padding: clamp(24px, 3vw, 36px); border-radius: 22px; background: var(--stone); }
 .side h3 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.1; font-weight: 760; font-variation-settings: var(--display); margin-bottom: 1rem; }
-.side .phone { width: 210px; padding: 7px; border-radius: 34px; }
-.side .phone img { border-radius: 28px; }
+.side .phone { width: 210px; }
 .side-dark { background: var(--ink); color: var(--night-text); }
 .side-dark .ticks li { color: var(--night-muted); border-color: rgba(244, 240, 233, .16); }
 .side-dark .ticks li::before { background: var(--night-sea); }
@@ -427,8 +438,7 @@ figure { margin: 0; }
 .row .ticks { max-width: 34em; margin-top: .5rem; }
 .row.wide { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
 .pair { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-.pair .phone { width: 100%; padding: 7px; border-radius: 34px; }
-.pair .phone img { border-radius: 28px; }
+.pair .phone { width: 100%; }
 .pair .phone:nth-child(2) { margin-top: 48px; }
 @media (max-width: 860px) {
   .row, .row.flip, .row.wide { grid-template-columns: 1fr; }
