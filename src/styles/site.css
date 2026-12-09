@@ -356,11 +356,17 @@ figure { margin: 0; }
 .foot { background: var(--ink); color: var(--night-muted); padding: 56px 0 48px; font-size: 1rem; }
 .foot a { color: var(--night-text); text-decoration: none; }
 .foot a:hover { color: #fff; text-decoration: underline; }
-.foot-grid { display: grid; grid-template-columns: 1.2fr 1.5fr 1fr; gap: 32px; align-items: start; }
-.foot-grid img { width: 150px; height: auto; margin-bottom: 1rem; }
-.foot nav { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
-.foot .small { font-size: .9rem; margin-top: .75rem; }
-@media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px var(--gap); align-items: start; }
+.foot-brand img { width: 150px; height: auto; margin-bottom: 1rem; }
+.foot-brand p { margin: 0 0 .6rem; }
+.foot .small { font-size: .9rem; margin-top: 1rem; }
+.foot-col h2 { font-size: 1rem; line-height: 1.4; font-weight: 700; letter-spacing: 0; font-variation-settings: normal; color: var(--night-text); margin: 0 0 .75rem; }
+.foot-col li a { display: inline-block; padding: .3rem 0; color: var(--night-muted); }
+.foot-col li a:hover { color: #fff; }
+@media (max-width: 760px) {
+  .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-brand { grid-column: 1 / -1; }
+}
 
 /* ---------- inner pages (privacy, thanks, 404) ---------- */
 .page { padding: clamp(40px, 7vw, 88px) 0 var(--section); }
