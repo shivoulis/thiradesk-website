@@ -1,5 +1,5 @@
 ---
-import { PLANS, EVERYTHING } from '../data/site.js';
+import { PLANS, EVERYTHING, SITE } from '../data/site.js';
 interface Props { full?: boolean }
 const { full = true } = Astro.props;
 ---
@@ -10,7 +10,7 @@ const { full = true } = Astro.props;
       <p class="plan-for">{p.for}</p>
       <p class="price"><span class="amount">€{p.price}</span>{p.price > 0 && <span class="per">a month</span>}</p>
       <ul class="plan-list">{p.items.map((i) => <li>{i}</li>)}</ul>
-      <a class:list={['btn', p.pick ? 'btn-main' : 'btn-line']} href={`/contact/?topic=demo&plan=${p.id}`} data-umami-event="Choose plan" data-umami-event-plan={p.id}>{p.cta}</a>
+      <a class:list={['btn', p.pick ? 'btn-main' : 'btn-line']} href={`${SITE.signup}?plan=${p.id}`} data-umami-event="Start sign-up" data-umami-event-plan={p.id}>{p.cta}</a>
     </article>
   ))}
 </div>
@@ -20,4 +20,5 @@ const { full = true } = Astro.props;
     <ul class="everything-list">{EVERYTHING.map((i) => <li>{i}</li>)}</ul>
   </div>
 )}
+<p class="bigger">Every account starts with the guest guide straight away. Choose Pro or Hotel and we'll call you to switch on the rest. Rather see it first? <a href="/contact/?topic=demo">Book a demo</a>.</p>
 <p class="bigger">Prices are per month and exclude VAT. More than 30 rooms, or several properties? <a href="/contact/?plan=larger">Tell us about them</a> and we'll put together a price.</p>
