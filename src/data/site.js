@@ -8,6 +8,9 @@ export const SITE = {
   tagline: "Your front desk, in every guest's pocket.",
   // The demo-request form posts to the Thiradesk app (src/routes/lead.js in the app's repo).
   leadEndpoint: 'https://app.thiradesk.com/api/lead',
+  // Sign-up and login live in the app (src/routes/start.js). The price buttons add ?plan=free|pro|hotel.
+  signup: 'https://app.thiradesk.com/start',
+  login: 'https://app.thiradesk.com/admin/login',
   demo: {
     villas: 'https://app.thiradesk.com/g/kyma-villas',
     hotel: 'https://app.thiradesk.com/g/hotel-galazio',
@@ -26,18 +29,18 @@ export const NAV = [
 export const PLANS = [
   {
     id: 'free', name: 'Free', price: 0, for: 'Your guest guide, for one property',
-    items: ['Guest app with Wi‑Fi, house info and local guide', 'A QR code for every room or villa', 'Guests in five languages'],
+    items: ['Guest app with Wi‑Fi, house info and local guide', 'QR codes for up to 30 rooms or villas', 'Guests in five languages'],
     cta: 'Start free',
   },
   {
     id: 'pro', name: 'Pro', price: 49, for: 'For villas and rooms to let', pick: true,
     items: ['Everything Thiradesk does', 'Up to 10 villas or rooms'],
-    cta: 'Book a demo',
+    cta: 'Get Pro',
   },
   {
     id: 'hotel', name: 'Hotel', price: 99, for: 'For small hotels',
     items: ['Everything Thiradesk does', 'Up to 30 rooms'],
-    cta: 'Book a demo',
+    cta: 'Get Hotel',
   },
 ];
 
@@ -75,7 +78,7 @@ export const FAQ = [
     group: 'Setting up and running it',
     items: [
       { q: 'What do I need to get started?', tags: [],
-        a: 'A phone. We set up your property with you: your rooms or villas, Wi‑Fi, house information and the QR cards to print. A ticket printer for orders is optional.' },
+        a: 'A phone. Create your free account, add your Wi‑Fi, house information and rooms or villas, and print the QR cards. Would you rather we set it up with you? Book a demo. A ticket printer for orders is optional.' },
       { q: 'Does it work with Airbnb, Booking.com and Vrbo?', tags: ['villas'],
         a: 'Yes. Add each villa’s or room’s calendar link from Airbnb, Booking.com or Vrbo, and new bookings appear in Arrivals, with date changes and cancellations kept up to date. The platforms don’t share guests’ names, so those arrive when the guest checks in online.' },
       { q: 'What happens if nobody answers a request?', tags: ['hotels'],
@@ -114,7 +117,7 @@ export const FAQ = [
     group: 'Prices',
     items: [
       { q: 'Can I start free and upgrade later?', tags: ['pricing'],
-        a: 'Yes. Start with the guest guide for one property, and move to Pro or Hotel when you want requests, chat and online check-in.' },
+        a: 'Yes. Your account opens in two minutes with the guest guide for one property. When you want requests, chat and online check-in, ask for Pro or Hotel from your panel and we’ll call you to switch it on. Nothing you’ve set up changes.' },
       { q: 'Do prices include VAT?', tags: ['pricing'],
         a: 'No. Prices are per month in euros, and VAT is added where it applies.' },
       { q: 'How do I pay?', tags: ['pricing'],

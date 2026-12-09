@@ -314,6 +314,7 @@ figure { margin: 0; }
 .everything-list li { break-inside: avoid; padding: .35rem 0 .35rem 1.4rem; position: relative; font-size: 1rem; }
 .everything-list li::before { content: ''; position: absolute; left: 0; top: .9rem; width: 10px; height: 5px; border-radius: 10px 10px 0 0; background: var(--aegean); }
 .bigger { margin-top: 40px; color: var(--muted); }
+.bigger + .bigger { margin-top: 8px; }
 @media (max-width: 900px) {
   .plans { grid-template-columns: 1fr; max-width: 480px; }
   .everything { grid-template-columns: 1fr; }
