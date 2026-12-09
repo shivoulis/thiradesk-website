@@ -28,8 +28,8 @@ export const NAV = [
 
 export const PLANS = [
   {
-    id: 'free', name: 'Free', price: 0, for: 'Your guest guide, for one property',
-    items: ['Guest app with Wi‑Fi, house info and local guide', 'QR codes for up to 30 rooms or villas', 'Guests in five languages'],
+    id: 'free', name: 'Free', price: 0, for: 'Your guest guide, for one room or villa',
+    items: ['Guest app with Wi‑Fi, house info and local guide', 'A QR code to print for it', 'Guests in five languages'],
     cta: 'Start free',
   },
   {
@@ -117,7 +117,7 @@ export const FAQ = [
     group: 'Prices',
     items: [
       { q: 'Can I start free and upgrade later?', tags: ['pricing'],
-        a: 'Yes. Your account opens in two minutes with the guest guide for one property. When you want requests, chat and online check-in, ask for Pro or Hotel from your panel and we’ll call you to switch it on. Nothing you’ve set up changes.' },
+        a: 'Yes. Your account opens in two minutes with the guest guide for one room or villa. When you want requests, chat and online check-in, ask for Pro or Hotel from your panel and we’ll call you to switch it on. Nothing you’ve set up changes.' },
       { q: 'Do prices include VAT?', tags: ['pricing'],
         a: 'No. Prices are per month in euros, and VAT is added where it applies.' },
       { q: 'How do I pay?', tags: ['pricing'],
