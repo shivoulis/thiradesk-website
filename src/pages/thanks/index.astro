@@ -1,15 +1,4 @@
 ---
-// Where the contact form lands when it's sent without JavaScript.
-import Base from '../../layouts/Base.astro';
-import { SITE } from '../../data/site.js';
+import Thanks from '../../views/Thanks.astro';
 ---
-<Base title="Message sent | Thiradesk" description="Thanks for your message." noindex>
-<section class="page">
-  <div class="wrap">
-    <h1>Message sent</h1>
-    <p>Thanks. We have your message and will reply by email.</p>
-    <p>In the meantime, <a href={SITE.demo.villas} rel="noopener">open the Kyma Villas demo</a> on your phone and look around.</p>
-    <p><a class="btn btn-line" href="/">Back to the home page</a></p>
-  </div>
-</section>
-</Base>
+<Thanks />

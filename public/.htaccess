@@ -9,6 +9,24 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^(.*)$ https://thiradesk.com/$1 [R=301,L]
+
+  # Language. English at /, Greek at /el/. The switch in the header links with ?lang=en|el:
+  # remember that choice for a year in the td_lang cookie (js/site.js does the same).
+  RewriteCond %{QUERY_STRING} (^|&)lang=(en|el)(&|$)
+  RewriteRule ^ - [CO=td_lang:%2:thiradesk.com:525600:/:secure]
+  # A browser whose first language is Greek, that hasn't chosen yet, gets the Greek page.
+  # Search engines ask in English, so they keep getting the English pages. 302: it depends on who asks.
+  RewriteCond %{HTTP_COOKIE} !(^|;\s*)td_lang=
+  RewriteCond %{QUERY_STRING} !(^|&)lang=
+  RewriteCond %{HTTP:Accept-Language} ^el [NC]
+  RewriteRule ^(features/|villas/|hotels/|pricing/|demo/|faq/|contact/|privacy/)?$ https://thiradesk.com/el/$1 [R=302,L,QSA]
+</IfModule>
+
+# The page depends on the browser's language, so caches must keep the two apart.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header merge Vary "Accept-Language,Cookie"
+  </FilesMatch>
 </IfModule>
 
 <IfModule mod_headers.c>

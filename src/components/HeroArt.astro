@@ -3,6 +3,8 @@
 // logo's two gaps (horizon and reflection) at the logo's own proportions. Then a request arrives.
 import Phone from './Phone.astro';
 import type { ImageMetadata } from 'astro';
+import { langOf } from '../i18n.js';
+const el = langOf(Astro.url) === 'el';
 interface Props { screen: ImageMetadata; ping: { title: string; text: string }; small?: boolean }
 const { screen, ping, small = false } = Astro.props;
 const id = small ? 'g2' : 'g1';
@@ -22,6 +24,6 @@ const id = small ? 'g2' : 'g1';
   <div class="ping">
     <img src="/img/thiradesk-app-icon.svg" alt="" width="36" height="36">
     <div><strong>{ping.title}</strong><span>{ping.text}</span></div>
-    <time>now</time>
+    <time>{el ? 'τώρα' : 'now'}</time>
   </div>
 </div>

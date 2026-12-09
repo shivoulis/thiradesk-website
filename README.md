@@ -17,7 +17,11 @@ Node 22 or newer.
 
 ## Where things are
 
-- `src/pages/`: one file per page (`index.astro` is the home page; `villas/index.astro` is `/villas/`).
+- `src/views/`: the pages themselves, each in both languages. Every text is written as
+  `L('English', 'Ελληνικά')`, so the two stay side by side: change one, change the other.
+- `src/pages/`: the addresses. English at `/` (`villas/index.astro` is `/villas/`), Greek at `/el/`
+  (`el/villas/index.astro` is `/el/villas/`); each just shows its view from `src/views/`.
+- `src/i18n.js`: the language helpers (which language a page is in, the same page in the other one).
 - `src/data/site.js`: shared content: navigation, **prices and plans**, the "everything included" list,
   every **FAQ** question (with tags for the pages that also show it), the contact email and the
   demo links. Change a price or an answer here and every page follows.
@@ -28,6 +32,20 @@ Node 22 or newer.
   captured at phone size. Astro makes resized WebP copies when it builds.
 - `public/`: copied as they are: fonts (Commissioner), logos and icons, QR codes, the social image,
   `js/site.js` (menu, FAQ, contact form), `.htaccess`, `robots.txt`.
+
+## Two languages
+
+English at `/`, Greek at `/el/`. Each page tells search engines about its twin (`hreflang`, also in
+the sitemap), and the header and footer have a switch to the other language.
+
+Which one a visitor gets: a browser whose first language is Greek is sent from an English page to
+the Greek one (`public/.htaccess`, 302; `js/site.js` does the same if the server didn't). Search
+engines ask in English, so they index both. Using the switch (`?lang=en` or `?lang=el`) remembers the
+choice for a year in the `td_lang` cookie, and then nobody is redirected. Sign-up and log-in links
+from Greek pages open the app in Greek (`&lang=el`).
+
+To add a page: write it in `src/views/`, then add `src/pages/x/index.astro` and
+`src/pages/el/x/index.astro` that show it, and add `x/` to the redirect rule in `.htaccess`.
 
 ## The contact form
 

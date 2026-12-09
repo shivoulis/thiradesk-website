@@ -1,0 +1,145 @@
+---
+// For villas, in both languages: src/pages/villas/ and src/pages/el/villas/.
+import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Phone from '../components/Phone.astro';
+import Frame from '../components/Frame.astro';
+import Plans from '../components/Plans.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { faqFor } from '../data/site.js';
+import { langOf, path, picker } from '../i18n.js';
+import gHome from '../assets/screens/g-home.png';
+import gInfo from '../assets/screens/g-info.png';
+import checkin from '../assets/screens/checkin-scanned.png';
+import aStays from '../assets/screens/a-stays.png';
+import dvStays from '../assets/screens/dv-stays.png';
+import gServices from '../assets/screens/g-services.png';
+import gGuide from '../assets/screens/g-guide.png';
+import aAade from '../assets/screens/a-aade.png';
+
+const lang = langOf(Astro.url);
+const L = picker(lang);
+const to = (p: string) => path(lang, p);
+const questions = faqFor('villas', lang);
+const schema = [{ '@type': 'FAQPage', inLanguage: lang, mainEntity: questions.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) }];
+---
+<Base title={L('Guest app for villas and holiday rentals | Thiradesk', 'Εφαρμογή επισκεπτών για βίλες και ενοικιαζόμενα | Thiradesk')}
+  description={L('A digital guidebook, requests, chat and online check-in with passport scanning for villas, holiday homes and rooms to let. Every guest message on your phone.',
+    'Ψηφιακός οδηγός, αιτήματα, συνομιλία και online check-in με σάρωση διαβατηρίου για βίλες, εξοχικά και ενοικιαζόμενα δωμάτια. Κάθε μήνυμα επισκέπτη στο κινητό σας.')}
+  crumb={L('For villas', 'Για βίλες')} schema={schema}>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="crumb">{L(<><a href="/features/">Thiradesk</a> for villas</>, <>Το <a href="/el/features/">Thiradesk</a> για βίλες</>)}</p>
+      <h1>{L('The guest app for villas and holiday homes', 'Η εφαρμογή επισκεπτών για βίλες και εξοχικές κατοικίες')}</h1>
+      <p class="lead">{L('There\'s no front desk at a villa, and you can\'t be everywhere. Thiradesk answers your guests\' questions, takes their requests and checks them in online, and every message reaches your phone wherever you are.',
+        'Μια βίλα δεν έχει ρεσεψιόν, κι εσείς δεν μπορείτε να είστε παντού. Το Thiradesk απαντά στις ερωτήσεις των επισκεπτών σας, δέχεται τα αιτήματά τους και κάνει το check-in online, και κάθε μήνυμα φτάνει στο κινητό σας όπου κι αν βρίσκεστε.')}</p>
+      <div class="actions">
+        <a class="btn btn-main btn-big" href={to('/contact/?topic=demo&plan=pro')} data-umami-event="Book a demo" data-umami-event-from="villas hero">{L('Book a demo', 'Κλείστε demo')}</a>
+        <a class="btn btn-line btn-big" href={to('/demo/')} data-umami-event="Live demo page" data-umami-event-from="villas hero">{L('Try the villa demo', 'Δοκιμάστε το demo για βίλες')}</a>
+      </div>
+      <ul class="facts">
+        <li>{L('Villas, apartments and rooms to let', 'Βίλες, διαμερίσματα και ενοικιαζόμενα δωμάτια')}</li>
+        <li>{L('Airbnb, Booking.com and Vrbo bookings', 'Κρατήσεις από Airbnb, Booking.com και Vrbo')}</li>
+      </ul>
+    </div>
+    <HeroArt small screen={gHome} ping={{ title: L('Villa Elia: Beach towels', 'Villa Elia: Πετσέτες θαλάσσης'), text: L('“Two please, we’re going to the cove.”', '«Δύο, παρακαλώ, πάμε στον όρμο.»') }} />
+  </div>
+</section>
+
+<section class="rows">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <h2>{L('Answers before guests ask', 'Απαντήσεις πριν ρωτήσουν')}</h2>
+        <p>{L('How to get in, the Wi‑Fi, the pool hours, the hot water, the barbecue, where the bins go and when the supermarket closes. Write it once in your panel and every guest finds it in their own language, at any hour, without calling you.',
+          'Πώς μπαίνουν, το Wi‑Fi, το ωράριο της πισίνας, το ζεστό νερό, το μπάρμπεκιου, πού πάνε τα σκουπίδια και πότε κλείνει το σούπερ μάρκετ. Γράψτε τα μία φορά στον πίνακα ελέγχου και κάθε επισκέπτης τα βρίσκει στη γλώσσα του, όποια ώρα κι αν είναι, χωρίς να σας τηλεφωνήσει.')}</p>
+        <ul class="ticks">
+          <li>{L('The Wi‑Fi password with a copy button', 'Ο κωδικός του Wi‑Fi με κουμπί αντιγραφής')}</li>
+          <li>{L('Check-in and check-out times, and your house rules', 'Ώρες check-in και check-out, και οι κανόνες του καταλύματος')}</li>
+          <li>{L('Each villa gets its own QR card to print', 'Κάθε βίλα έχει τη δική της κάρτα QR για εκτύπωση')}</li>
+        </ul>
+      </div>
+      <Phone src={gInfo} alt={L('The house information page: check-in and check-out times, Wi-Fi, how to get into the villa, pool, hot water, barbecue', 'Η σελίδα πληροφοριών: ώρες check-in και check-out, Wi-Fi, πώς μπαίνετε στη βίλα, πισίνα, ζεστό νερό, μπάρμπεκιου')} />
+    </div>
+
+    <div class="row flip">
+      <div class="pair">
+        <Phone src={checkin} alt={L('Online check-in with the passport details read from the document', 'Online check-in με τα στοιχεία του διαβατηρίου διαβασμένα από το έγγραφο')} width={230} />
+        <Phone src={aStays} alt={L('Arrivals in the owner\'s panel: checked in, ID scanned and arrived', 'Οι αφίξεις στον πίνακα του ιδιοκτήτη: check-in, σάρωση ταυτότητας και άφιξη')} width={230} />
+      </div>
+      <div>
+        <h2>{L('Check-in done before they land', 'Το check-in έχει γίνει πριν προσγειωθούν')}</h2>
+        <p>{L('A few days before arrival, guests get a link to check in online. They scan their passport with the phone\'s camera, the details are read on their phone, and no copy of the document is kept. House rules are accepted at the same time.',
+          'Λίγες μέρες πριν την άφιξη, οι επισκέπτες λαμβάνουν σύνδεσμο για online check-in. Σκανάρουν το διαβατήριο με την κάμερα του κινητού, τα στοιχεία διαβάζονται στο κινητό τους και κανένα αντίγραφο του εγγράφου δεν κρατιέται. Οι κανόνες του καταλύματος γίνονται αποδεκτοί την ίδια στιγμή.')}</p>
+        <p>{L('In Arrivals you see who has checked in, whose passport was read, and any name that doesn\'t match the booking, before the car pulls up.',
+          'Στις Αφίξεις βλέπετε ποιος έκανε check-in, ποιανού το διαβατήριο διαβάστηκε, και κάθε όνομα που δεν ταιριάζει με την κράτηση, πριν σταματήσει το αυτοκίνητο έξω από την πόρτα.')}</p>
+      </div>
+    </div>
+
+    <div class="row wide">
+      <div>
+        <h2>{L('Every platform\'s bookings in one list', 'Οι κρατήσεις κάθε πλατφόρμας σε μία λίστα')}</h2>
+        <p>{L('Paste each villa\'s calendar link from Airbnb, Booking.com or Vrbo, and new bookings appear in Arrivals by themselves, with date changes and cancellations kept up to date. Send the check-in link by email or WhatsApp with one tap.',
+          'Επικολλήστε τον σύνδεσμο ημερολογίου κάθε βίλας από Airbnb, Booking.com ή Vrbo, και οι νέες κρατήσεις εμφανίζονται μόνες τους στις Αφίξεις, με τις αλλαγές ημερομηνιών και τις ακυρώσεις πάντα ενημερωμένες. Στείλτε τον σύνδεσμο check-in με email ή WhatsApp με ένα πάτημα.')}</p>
+        <p>{L('Each villa\'s QR code belongs to the guests staying there, from check-in time to check-out time, so a request from Villa Elia always comes from the people in Villa Elia.',
+          'Το QR κάθε βίλας ανήκει στους επισκέπτες που μένουν εκεί, από την ώρα του check-in ως την ώρα του check-out, οπότε ένα αίτημα από τη Villa Elia έρχεται πάντα από όσους μένουν στη Villa Elia.')}</p>
+      </div>
+      <Frame src={dvStays} alt={L('Arrivals on a computer: bookings with check-in status, ID scanned, and buttons to send the check-in link by WhatsApp or email', 'Οι αφίξεις σε υπολογιστή: κρατήσεις με την κατάσταση του check-in, σάρωση ταυτότητας, και κουμπιά για αποστολή του συνδέσμου check-in με WhatsApp ή email')} />
+    </div>
+
+    <div class="row">
+      <div>
+        <h2>{L('Sell the extras guests want anyway', 'Πουλήστε τα έξτρα που θέλουν ούτως ή άλλως')}</h2>
+        <p>{L('A private chef on the terrace, an airport transfer, a boat for the day, groceries in the fridge before they arrive, a late check-out. List them at your prices; guests book from their phone and you confirm.',
+          'Ένας ιδιωτικός σεφ στη βεράντα, μεταφορά από το αεροδρόμιο, ένα σκάφος για τη μέρα, ψώνια στο ψυγείο πριν φτάσουν, ένα αργότερο check-out. Βάλτε τα στις τιμές σας· οι επισκέπτες κλείνουν από το κινητό τους κι εσείς επιβεβαιώνετε.')}</p>
+      </div>
+      <Phone src={gServices} alt={L('Services and experiences for Kyma Villas: airport transfer, car rental and a private chef, with prices', 'Υπηρεσίες και εμπειρίες για τις Kyma Villas: μεταφορά από το αεροδρόμιο, ενοικίαση αυτοκινήτου και ιδιωτικός σεφ, με τιμές')} />
+    </div>
+
+    <div class="row flip">
+      <Phone src={gGuide} alt={L('The local guide with a recommended taverna and sea-kayak company, each with an offer for Kyma Villas guests', 'Ο τοπικός οδηγός με μια προτεινόμενη ταβέρνα και μια εταιρεία θαλάσσιου καγιάκ, η καθεμία με προσφορά για τους επισκέπτες των Kyma Villas')} />
+      <div>
+        <h2>{L('A local guide that works for you', 'Ένας τοπικός οδηγός που δουλεύει για εσάς')}</h2>
+        <p>{L('Your favourite beaches, walks and tavernas, with photos and maps. Recommend the businesses you trust and add an offer for your guests. Thiradesk counts every call, website visit and map tap, so you can show your partners how many guests you send them.',
+          'Οι αγαπημένες σας παραλίες, διαδρομές και ταβέρνες, με φωτογραφίες και χάρτες. Προτείνετε τις επιχειρήσεις που εμπιστεύεστε και προσθέστε μια προσφορά για τους επισκέπτες σας. Το Thiradesk μετρά κάθε κλήση, επίσκεψη στην ιστοσελίδα και πάτημα στον χάρτη, ώστε να δείχνετε στους συνεργάτες σας πόσους επισκέπτες τούς στέλνετε.')}</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <h2>{L('Hosting in Greece? The AADE paperwork, ready.', 'Φιλοξενείτε στην Ελλάδα; Τα της ΑΑΔΕ, έτοιμα.')}</h2>
+        <p>{L('Private hosts in Greece must declare every short stay in the AADE registry by the 20th of the following month. Thiradesk lists the stays that are ready, works out the climate fee, VAT, municipal tax and the net amount, and puts every value next to a copy button. You file on AADE\'s site with the work already done.',
+          'Οι ιδιώτες οικοδεσπότες στην Ελλάδα δηλώνουν κάθε βραχυχρόνια διαμονή στο Μητρώο της ΑΑΔΕ έως τις 20 του επόμενου μήνα. Το Thiradesk δείχνει τις διαμονές που είναι έτοιμες, υπολογίζει το τέλος ανθεκτικότητας, τον ΦΠΑ, τον δημοτικό φόρο και το καθαρό ποσό, και βάζει κάθε τιμή δίπλα σε ένα κουμπί αντιγραφής. Κάνετε την υποβολή στη σελίδα της ΑΑΔΕ με όλη τη δουλειά έτοιμη.')}</p>
+        <p><a href={to('/faq/#greece')}>{L('More about the AADE declarations', 'Περισσότερα για τις δηλώσεις στην ΑΑΔΕ')}</a></p>
+      </div>
+      <Phone src={aAade} alt={L('AADE declarations ready to submit, with copy buttons for each field', 'Δηλώσεις ΑΑΔΕ έτοιμες για υποβολή, με κουμπί αντιγραφής σε κάθε πεδίο')} />
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>{L('Prices for villas', 'Τιμές για βίλες')}</h2>
+      <p>{L('Start free with the guest guide for one villa. Pro covers up to 10 villas, apartments or rooms, with everything included.',
+        'Ξεκινήστε δωρεάν με τον οδηγό επισκεπτών για μία βίλα. Το Pro καλύπτει έως 10 βίλες, διαμερίσματα ή δωμάτια, με όλα τα χαρακτηριστικά.')}</p>
+    </header>
+    <Plans full={false} />
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap faq-grid">
+    <h2>{L('Questions villa owners ask', 'Ερωτήσεις ιδιοκτητών βιλών')}</h2>
+    <div>
+      <Faq items={questions} group="faq-villas" />
+      <p class="all"><a href={to('/faq/')}>{L('All questions', 'Όλες οι ερωτήσεις')}</a></p>
+    </div>
+  </div>
+</section>
+
+<Cta title={L('See it with your own villas', 'Δείτε το με τις δικές σας βίλες')} />
+</Base>

@@ -1,0 +1,146 @@
+---
+// For hotels, in both languages: src/pages/hotels/ and src/pages/el/hotels/.
+import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Phone from '../components/Phone.astro';
+import Frame from '../components/Frame.astro';
+import Plans from '../components/Plans.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { faqFor } from '../data/site.js';
+import { langOf, path, picker } from '../i18n.js';
+import hHome from '../assets/screens/h-home.png';
+import gMenu from '../assets/screens/g-menu.png';
+import hReception from '../assets/screens/h-inbox-reception.png';
+import dInbox from '../assets/screens/d-inbox.png';
+import hServices from '../assets/screens/h-services.png';
+import hReport from '../assets/screens/h-report.png';
+import hStays from '../assets/screens/h-stays.png';
+import checkin from '../assets/screens/checkin-scanned.png';
+
+const lang = langOf(Astro.url);
+const L = picker(lang);
+const to = (p: string) => path(lang, p);
+const questions = faqFor('hotels', lang);
+const schema = [{ '@type': 'FAQPage', inLanguage: lang, mainEntity: questions.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) }];
+---
+<Base title={L('Hotel guest app with room service ordering | Thiradesk', 'Εφαρμογή επισκεπτών για ξενοδοχεία με room service | Thiradesk')}
+  description={L('Room service and pool-bar orders, guest requests sent to the right team, chat in five languages and online check-in, for small hotels. From €99 a month.',
+    'Παραγγελίες room service και pool bar, αιτήματα στον σωστό άνθρωπο, συνομιλία σε πέντε γλώσσες και online check-in, για μικρά ξενοδοχεία. Από €99 τον μήνα.')}
+  crumb={L('For hotels', 'Για ξενοδοχεία')} schema={schema}>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="crumb">{L(<><a href="/features/">Thiradesk</a> for hotels</>, <>Το <a href="/el/features/">Thiradesk</a> για ξενοδοχεία</>)}</p>
+      <h1>{L('The guest app for small hotels', 'Η εφαρμογή επισκεπτών για μικρά ξενοδοχεία')}</h1>
+      <p class="lead">{L('Guests order breakfast to the room and drinks to the sunbed, ask for towels or a wake-up call, and book the spa, all from the QR code in their room. Each request reaches the right person on your team, and reception sees the whole hotel.',
+        'Οι επισκέπτες παραγγέλνουν πρωινό στο δωμάτιο και ποτά στην ξαπλώστρα, ζητούν πετσέτες ή αφύπνιση και κλείνουν το spa, όλα από το QR στο δωμάτιό τους. Κάθε αίτημα φτάνει στον σωστό άνθρωπο της ομάδας σας, και η ρεσεψιόν βλέπει όλο το ξενοδοχείο.')}</p>
+      <div class="actions">
+        <a class="btn btn-main btn-big" href={to('/contact/?topic=demo&plan=hotel')} data-umami-event="Book a demo" data-umami-event-from="hotels hero">{L('Book a demo', 'Κλείστε demo')}</a>
+        <a class="btn btn-line btn-big" href={to('/demo/')} data-umami-event="Live demo page" data-umami-event-from="hotels hero">{L('Try the hotel demo', 'Δοκιμάστε το demo για ξενοδοχεία')}</a>
+      </div>
+      <ul class="facts">
+        <li>{L('Up to 30 rooms from €99 a month', 'Έως 30 δωμάτια από €99 τον μήνα')}</li>
+        <li>{L('Works on the phones your team has', 'Λειτουργεί στα κινητά που ήδη έχει η ομάδα σας')}</li>
+      </ul>
+    </div>
+    <HeroArt small screen={hHome} ping={{ title: L('Room 108: Order, €19.00', 'Δωμάτιο 108: Παραγγελία, €19,00'), text: L('Club sandwich, two freddo espresso. “No tomato, please.”', 'Club sandwich, δύο freddo espresso. «Χωρίς ντομάτα, παρακαλώ.»') }} />
+  </div>
+</section>
+
+<section class="rows">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <h2>{L('Room service without the phone ringing', 'Room service χωρίς να χτυπά το τηλέφωνο')}</h2>
+        <p>{L('Your menu with prices, sorted into breakfast, food, drinks and kids\' dishes, with vegetarian and local dishes marked. Guests add to their order and send it from the room or the sunbed, with a note for the kitchen.',
+          'Ο κατάλογός σας με τιμές, χωρισμένος σε πρωινό, φαγητό, ποτά και παιδικά πιάτα, με σήμανση για τα χορτοφαγικά και τα τοπικά. Οι επισκέπτες φτιάχνουν την παραγγελία τους και τη στέλνουν από το δωμάτιο ή την ξαπλώστρα, με σημείωση για την κουζίνα.')}</p>
+        <ul class="ticks">
+          <li>{L('Orders reach reception and your phone with a sound', 'Οι παραγγελίες φτάνουν στη ρεσεψιόν και στο κινητό σας με ήχο')}</li>
+          <li>{L('They can also print on a low-cost ticket printer at the kitchen or bar', 'Μπορούν να τυπώνονται και σε οικονομικό εκτυπωτή στην κουζίνα ή στο μπαρ')}</li>
+          <li>{L('A QR code at the pool bar, so poolside orders say where they come from', 'Ένα QR στο pool bar, ώστε οι παραγγελίες από την πισίνα να λένε από πού έρχονται')}</li>
+        </ul>
+      </div>
+      <Phone src={gMenu} alt={L('The pool-bar menu in the guest app: breakfast, food and drinks with prices and add buttons', 'Ο κατάλογος του pool bar στην εφαρμογή επισκεπτών: πρωινό, φαγητό και ποτά με τιμές και κουμπιά προσθήκης')} />
+    </div>
+
+    <div class="row flip">
+      <Phone src={hReception} alt={L('Reception\'s inbox on a phone, with their own list under Mine and a new request for extra towels from room 204', 'Τα αιτήματα της ρεσεψιόν σε κινητό, με τη δική της λίστα και ένα νέο αίτημα για έξτρα πετσέτες από το δωμάτιο 204')} />
+      <div>
+        <h2>{L('Every request to the right person', 'Κάθε αίτημα στον σωστό άνθρωπο')}</h2>
+        <p>{L('Let reception handle everything, or hand requests out: towels to housekeeping, the dripping air conditioner to maintenance. Each person sees their own list on their own phone.',
+          'Αφήστε τη ρεσεψιόν να τα χειρίζεται όλα, ή μοιράστε τα αιτήματα: τις πετσέτες στην καθαριότητα, το κλιματιστικό που στάζει στη συντήρηση. Ο καθένας βλέπει τη λίστα του στο δικό του κινητό.')}</p>
+        <p>{L('If a request is still waiting after five minutes, Thiradesk alerts the team again. After fifteen, it emails you too. Nothing sits forgotten on a note at the desk.',
+          'Αν ένα αίτημα περιμένει ακόμα μετά από πέντε λεπτά, το Thiradesk ειδοποιεί ξανά την ομάδα. Μετά από δεκαπέντε, σας στέλνει και email. Τίποτα δεν μένει ξεχασμένο σε ένα χαρτάκι στη ρεσεψιόν.')}</p>
+      </div>
+    </div>
+
+    <div class="row wide">
+      <div>
+        <h2>{L('Reception sees the whole hotel', 'Η ρεσεψιόν βλέπει όλο το ξενοδοχείο')}</h2>
+        <p>{L('On the computer at the desk, the inbox shows every open request, order and booking with its room, the guest\'s note and the guest\'s language. Today\'s arrivals, unread chats and ratings are one click away.',
+          'Στον υπολογιστή της ρεσεψιόν φαίνεται κάθε ανοιχτό αίτημα, παραγγελία και κράτηση με το δωμάτιο, τη σημείωση και τη γλώσσα του επισκέπτη. Οι σημερινές αφίξεις, οι αδιάβαστες συνομιλίες και οι βαθμολογίες είναι ένα κλικ μακριά.')}</p>
+        <p>{L('Guests write in their own language; one tap shows the translation and helps you answer in theirs.',
+          'Οι επισκέπτες γράφουν στη γλώσσα τους· με ένα πάτημα βλέπετε τη μετάφραση και απαντάτε στη δική τους.')}</p>
+      </div>
+      <Frame src={dInbox} alt={L('The Hotel Galazio inbox on a computer: new requests and orders with rooms, notes and buttons to take them', 'Τα αιτήματα του Hotel Galazio σε υπολογιστή: νέα αιτήματα και παραγγελίες με δωμάτια, σημειώσεις και κουμπιά ανάληψης')} />
+    </div>
+
+    <div class="row">
+      <div>
+        <h2>{L('Sell the spa, transfers and upgrades', 'Πουλήστε spa, μεταφορές και αναβαθμίσεις')}</h2>
+        <p>{L('A massage for two, an airport transfer, a scooter for the day, a sunset cruise, an upgrade to a sea-view room. Guests see them with your prices and book a date and time from their phone.',
+          'Ένα μασάζ για δύο, μεταφορά από το αεροδρόμιο, ένα σκούτερ για τη μέρα, μια κρουαζιέρα στο ηλιοβασίλεμα, αναβάθμιση σε δωμάτιο με θέα θάλασσα. Οι επισκέπτες τα βλέπουν με τις τιμές σας και κλείνουν μέρα και ώρα από το κινητό τους.')}</p>
+      </div>
+      <Phone src={hServices} alt={L('Hotel Galazio services: relaxing massage, massage for two and airport transfer with prices and Book buttons', 'Υπηρεσίες του Hotel Galazio: χαλαρωτικό μασάζ, μασάζ για δύο και μεταφορά από το αεροδρόμιο, με τιμές και κουμπιά κράτησης')} />
+    </div>
+
+    <div class="row flip">
+      <div class="pair">
+        <Phone src={checkin} alt={L('Online check-in with the passport details read from the document', 'Online check-in με τα στοιχεία του διαβατηρίου διαβασμένα από το έγγραφο')} width={230} />
+        <Phone src={hStays} alt={L('Arrivals at Hotel Galazio: guests checked in online, ID scanned and arrived', 'Αφίξεις στο Hotel Galazio: επισκέπτες με online check-in, σάρωση ταυτότητας και άφιξη')} width={230} />
+      </div>
+      <div>
+        <h2>{L('Check-in done before the desk', 'Το check-in έχει γίνει πριν τη ρεσεψιόν')}</h2>
+        <p>{L('Guests check in online before they arrive and scan their passport with their phone. No copy of the document is kept. At the desk you see who\'s ready, so arrival is a key and a smile.',
+          'Οι επισκέπτες κάνουν online check-in πριν φτάσουν και σκανάρουν το διαβατήριο με το κινητό τους. Κανένα αντίγραφο του εγγράφου δεν κρατιέται. Στη ρεσεψιόν βλέπετε ποιος είναι έτοιμος, κι η άφιξη είναι ένα κλειδί κι ένα χαμόγελο.')}</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <h2>{L('Hear about problems while guests are still there', 'Μάθετε για ένα πρόβλημα όσο οι επισκέπτες είναι ακόμα εκεί')}</h2>
+        <p>{L('Guests can rate their stay in the app at any time, so a two-star rating about a noisy air conditioner reaches you on day two, not in a review after they\'ve left. After check-out, an email thanks them and asks for a review on your Google page.',
+          'Οι επισκέπτες βαθμολογούν τη διαμονή τους στην εφαρμογή όποτε θέλουν, οπότε δύο αστέρια για ένα θορυβώδες κλιματιστικό σας φτάνουν τη δεύτερη μέρα, όχι σε μια κριτική αφού φύγουν. Μετά το check-out, ένα email τους ευχαριστεί και τους ζητά κριτική στη σελίδα σας στο Google.')}</p>
+        <p>{L('Each month\'s report shows requests and how fast you answered, chats, ratings and check-ins, ready to print.',
+          'Η αναφορά κάθε μήνα δείχνει τα αιτήματα και πόσο γρήγορα απαντήσατε, τις συνομιλίες, τις βαθμολογίες και τα check-in, έτοιμη για εκτύπωση.')}</p>
+      </div>
+      <Phone src={hReport} alt={L('The monthly report for Hotel Galazio: requests, typical reply time, chats and ratings', 'Η μηνιαία αναφορά του Hotel Galazio: αιτήματα, συνήθης χρόνος απάντησης, συνομιλίες και βαθμολογίες')} />
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>{L('Prices for hotels', 'Τιμές για ξενοδοχεία')}</h2>
+      <p>{L('Hotel covers up to 30 rooms with everything included. Bigger, or more than one property? We\'ll put together a price.',
+        'Το Hotel καλύπτει έως 30 δωμάτια με όλα τα χαρακτηριστικά. Μεγαλύτερο ξενοδοχείο ή περισσότερα καταλύματα; Θα σας δώσουμε τιμή.')}</p>
+    </header>
+    <Plans full={false} />
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap faq-grid">
+    <h2>{L('Questions hoteliers ask', 'Ερωτήσεις ξενοδόχων')}</h2>
+    <div>
+      <Faq items={questions} group="faq-hotels" />
+      <p class="all"><a href={to('/faq/')}>{L('All questions', 'Όλες οι ερωτήσεις')}</a></p>
+    </div>
+  </div>
+</section>
+
+<Cta />
+</Base>

@@ -1,0 +1,19 @@
+---
+// Where the contact form lands when it's sent without JavaScript (/thanks/ or /el/thanks/).
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+import { langOf, path, picker } from '../i18n.js';
+const lang = langOf(Astro.url);
+const L = picker(lang);
+---
+<Base title={L('Message sent | Thiradesk', 'Το μήνυμα στάλθηκε | Thiradesk')} description={L('Thanks for your message.', 'Ευχαριστούμε για το μήνυμά σας.')} noindex>
+<section class="page">
+  <div class="wrap">
+    <h1>{L('Message sent', 'Το μήνυμα στάλθηκε')}</h1>
+    <p>{L('Thanks. We have your message and will reply by email.', 'Ευχαριστούμε. Λάβαμε το μήνυμά σας και θα σας απαντήσουμε με email.')}</p>
+    <p>{L(<>In the meantime, <a href={SITE.demo.villas} rel="noopener">open the Kyma Villas demo</a> on your phone and look around.</>,
+      <>Στο μεταξύ, <a href={SITE.demo.villas} rel="noopener">ανοίξτε το demo Kyma Villas</a> στο κινητό σας και ρίξτε μια ματιά.</>)}</p>
+    <p><a class="btn btn-line" href={path(lang, '/')}>{L('Back to the home page', 'Πίσω στην αρχική')}</a></p>
+  </div>
+</section>
+</Base>

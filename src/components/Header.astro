@@ -1,15 +1,22 @@
 ---
-import { NAV } from '../data/site.js';
-const here = Astro.url.pathname;
+// The header, with the language switch: it links to this page in the other language, with
+// ?lang= so the server and js/site.js remember the choice (td_lang cookie) and stop redirecting.
+import { navFor } from '../data/site.js';
+import { langOf, path, twin, bare, picker } from '../i18n.js';
+const lang = langOf(Astro.url);
+const L = picker(lang);
+const here = bare(Astro.url);
+const other = lang === 'el' ? 'en' : 'el';
 ---
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="/" aria-label="Thiradesk home"><img src="/img/thiradesk-lockup.svg" alt="Thiradesk" width="164" height="30"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
-    <nav class="nav" id="site-nav" aria-label="Main">
-      {NAV.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-      <a class="btn btn-quiet" href="/demo/" data-umami-event="Live demo page" data-umami-event-from="header" aria-current={here.startsWith('/demo/') ? 'page' : undefined}>Live demo</a>
-      <a class="btn btn-main" href="/contact/?topic=demo" data-umami-event="Book a demo" data-umami-event-from="header">Book a demo</a>
+    <a class="brand" href={path(lang, '/')} aria-label={L('Thiradesk home', 'Thiradesk, αρχική')}><img src="/img/thiradesk-lockup.svg" alt="Thiradesk" width="164" height="30"></a>
+    <a class="lang-switch lang-switch-top" href={`${twin(Astro.url)}?lang=${other}`} hreflang={other} lang={other} data-lang={other} data-umami-event="Language" data-umami-event-to={other}>{L('Ελληνικά', 'English')}</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-bars" aria-hidden="true"></span><span class="sr">{L('Menu', 'Μενού')}</span></button>
+    <nav class="nav" id="site-nav" aria-label={L('Main', 'Κύριο μενού')}>
+      {navFor(lang).map((n) => <a href={path(lang, n.href)} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      <a class="btn btn-quiet" href={path(lang, '/demo/')} data-umami-event="Live demo page" data-umami-event-from="header" aria-current={here.startsWith('/demo/') ? 'page' : undefined}>{L('Live demo', 'Demo')}</a>
+      <a class="btn btn-main" href={path(lang, '/contact/?topic=demo')} data-umami-event="Book a demo" data-umami-event-from="header">{L('Book a demo', 'Κλείστε demo')}</a>
     </nav>
   </div>
 </header>
