@@ -20,6 +20,7 @@ export const NAV = [
   { href: '/hotels/', label: 'For hotels' },
   { href: '/pricing/', label: 'Pricing' },
   { href: '/faq/', label: 'FAQ' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 export const PLANS = [
