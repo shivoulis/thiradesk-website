@@ -63,6 +63,35 @@
     });
   }
 
+  // ---------- the one-minute film (home page) ----------
+  // Phones get the vertical cut and its poster. The film has no sound, so it plays muted while at
+  // least half of it is on screen and pauses when it leaves, unless the visitor paused it or prefers
+  // less motion. Umami counts a start and a full watch, once each per visit.
+  document.querySelectorAll('video[data-film]').forEach(function (video) {
+    var tall = window.matchMedia('(max-width: 760px)').matches;
+    if (tall && video.dataset.tallPoster) video.poster = video.dataset.tallPoster;
+    var track = function (name) {
+      if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, { lang: video.dataset.lang, cut: tall ? 'vertical' : 'wide' });
+    };
+    var started = false, finished = false, inView = false, userPaused = false;
+    video.addEventListener('play', function () {
+      userPaused = false;
+      if (!started) { started = true; track('Film started'); }
+    });
+    video.addEventListener('pause', function () { if (inView && !document.hidden) userPaused = true; });
+    video.addEventListener('timeupdate', function () {
+      if (!finished && video.duration && video.currentTime > video.duration - 2) { finished = true; track('Film watched'); }
+    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        inView = e.isIntersecting;
+        if (inView && !userPaused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+        else if (!inView && !video.paused) video.pause();
+      });
+    }, { threshold: 0.5 }).observe(video);
+  });
+
   // ---------- contact form ----------
   var form = document.getElementById('demo-form');
   if (!form) return;

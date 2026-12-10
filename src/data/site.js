@@ -18,6 +18,22 @@ export const SITE = {
 };
 
 // Each text is { en, el }; tr(x, lang) picks one. The functions below return a page's data in its language.
+// The one-minute film on the home page (src/components/Film.astro), per language: a vertical cut for
+// phones and a 16:9 cut for wider screens, each with a poster frame. Files in public/video/.
+// A language without an entry shows no film.
+export const FILMS = {
+  en: {
+    tall: '/video/thiradesk-en-9x16.mp4', wide: '/video/thiradesk-en-16x9.mp4',
+    tallPoster: '/video/thiradesk-en-9x16.webp', widePoster: '/video/thiradesk-en-16x9.webp',
+    uploaded: '2026-12-10', duration: 'PT1M',
+  },
+  el: {
+    tall: '/video/thiradesk-el-9x16.mp4', wide: '/video/thiradesk-el-16x9.mp4',
+    tallPoster: '/video/thiradesk-el-9x16.webp', widePoster: '/video/thiradesk-el-16x9.webp',
+    uploaded: '2026-12-10', duration: 'PT1M',
+  },
+};
+
 export const tr = (x, lang) => (x && typeof x === 'object' && 'en' in x ? (lang === 'el' ? x.el : x.en) : x);
 
 const NAV_ITEMS = [
