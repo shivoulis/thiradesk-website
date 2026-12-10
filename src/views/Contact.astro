@@ -34,6 +34,10 @@ const L = picker(lang);
         <h2>{L('Rather try it first?', 'Προτιμάτε να το δοκιμάσετε πρώτα;')}</h2>
         <p>{L(<><a href="/demo/">Open the live demo</a> on your phone and look around as a guest.</>, <><a href={path('el', '/demo/')}>Ανοίξτε το ζωντανό demo</a> στο κινητό σας και δείτε το σαν επισκέπτης.</>)}</p>
       </div>
+      <div class="block">
+        <h2>{L('Looking for answers?', 'Ψάχνετε απαντήσεις;')}</h2>
+        <p>{L(<>Many questions are already covered in the <a href="/faq/">FAQ</a>.</>, <>Πολλές ερωτήσεις απαντώνται ήδη στις <a href={path('el', '/faq/')}>Συχνές ερωτήσεις</a>.</>)}</p>
+      </div>
     </div>
     <ContactForm />
   </div>

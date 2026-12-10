@@ -25,7 +25,6 @@ const NAV_ITEMS = [
   { href: '/villas/', label: { en: 'For villas', el: 'Βίλες' } },
   { href: '/hotels/', label: { en: 'For hotels', el: 'Ξενοδοχεία' } },
   { href: '/pricing/', label: { en: 'Pricing', el: 'Τιμές' } },
-  { href: '/faq/', label: { en: 'FAQ', el: 'Ερωτήσεις' } },
   { href: '/contact/', label: { en: 'Contact', el: 'Επικοινωνία' } },
 ];
 export const navFor = (lang) => NAV_ITEMS.map((n) => ({ href: n.href, label: tr(n.label, lang) }));
