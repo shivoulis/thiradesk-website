@@ -1,0 +1,32 @@
+---
+// The one-minute film on the home page. Phones get the vertical cut, wider screens the 16:9 one
+// (<source media>, same breakpoint as the CSS). It has no sound: it plays muted when it scrolls
+// into view and pauses when it leaves (public/js/site.js), unless the visitor prefers less motion.
+// Only languages listed in FILMS (src/data/site.js) show it.
+import { picker } from '../i18n.js';
+import { FILMS } from '../data/site.js';
+
+interface Props { lang: 'en' | 'el' }
+const { lang } = Astro.props;
+const L = picker(lang);
+const film = FILMS[lang];
+---
+{film && (
+  <section class="film" id="video">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>{L('See it in one minute', 'Δείτε το σε ένα λεπτό')}</h2>
+        <p>{L('From the QR code in the room to the request on your phone, with online check-in and the AADE declarations on the way.',
+          'Από το QR στο δωμάτιο μέχρι το αίτημα στο κινητό σας, με το online check-in και τις δηλώσεις ΑΑΔΕ στη διαδρομή.')}</p>
+      </header>
+      <div class="film-frame">
+        <video class="film-video" controls muted playsinline loop preload="none" poster={film.widePoster}
+          data-film data-tall-poster={film.tallPoster} data-lang={lang}
+          aria-label={L('Thiradesk in one minute: the guest app and the owner\'s phone', 'Το Thiradesk σε ένα λεπτό: η εφαρμογή επισκεπτών και το κινητό του ιδιοκτήτη')}>
+          <source src={film.tall} type="video/mp4" media="(max-width: 760px)" />
+          <source src={film.wide} type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+)}

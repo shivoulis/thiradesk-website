@@ -200,6 +200,16 @@ figure { margin: 0; }
 .pain p:last-child { margin-bottom: 0; }
 @media (max-width: 860px) { .pain-grid { grid-template-columns: 1fr; } }
 
+/* ---------- home: the one-minute film ---------- */
+.film { padding: var(--section) 0 0; }
+.film-frame { padding: 10px; border-radius: 24px; background: var(--ink); box-shadow: 0 40px 80px -40px rgba(15, 39, 66, .55); }
+.film-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 15px; background: var(--stone); }
+@media (max-width: 760px) {
+  /* the vertical cut (same breakpoint as the <source media> in Film.astro), kept inside the screen's height */
+  .film-frame { width: min(100%, calc(78svh * 9 / 16)); margin: 0 auto; padding: 6px; border-radius: 28px; }
+  .film-video { aspect-ratio: 9 / 16; border-radius: 22px; }
+}
+
 /* ---------- a stay, in order ---------- */
 .stay { padding: var(--section) 0; }
 .timeline { position: relative; padding-left: 44px; }

@@ -31,7 +31,11 @@ Node 22 or newer.
 - `src/assets/screens/`: real screens of the app with the demo data (Kyma Villas, Hotel Galazio),
   captured at phone size. Astro makes resized WebP copies when it builds.
 - `public/`: copied as they are: fonts (Commissioner), logos and icons, QR codes, the social image,
-  `js/site.js` (menu, FAQ, contact form), `.htaccess`, `robots.txt`.
+  `js/site.js` (menu, FAQ, contact form, the film), `.htaccess`, `robots.txt`.
+- `public/video/`: the one-minute film on the home page, a vertical cut for phones and a 16:9 cut, each
+  with a poster frame (`src/components/Film.astro`, listed per language in `FILMS` in `src/data/site.js`).
+  Only the Greek home page shows it for now; an English cut needs its files and an `en` entry there.
+  The film has no sound: it plays muted while it is on screen.
 
 ## Two languages
 
@@ -59,7 +63,8 @@ The Umami script is in `src/layouts/Base.astro` (self-hosted at analytics.makemy
 counts on thiradesk.com (`data-domains`), not on localhost or previews. Buttons with
 `data-umami-event` are counted as events: Book a demo (with where it was clicked), Live demo page,
 Open demo (villas or hotel), Choose plan, and Contact sent (from `public/js/site.js`, with the
-topic and plan).
+topic and plan). The home-page film sends Film started and Film watched (once each per visit, with
+the language and which cut).
 
 ## Deploy
 

@@ -8,7 +8,8 @@ import RoomCard from '../components/RoomCard.astro';
 import Plans from '../components/Plans.astro';
 import Cta from '../components/Cta.astro';
 import Care from '../components/Care.astro';
-import { SITE, PLANS } from '../data/site.js';
+import Film from '../components/Film.astro';
+import { SITE, PLANS, FILMS } from '../data/site.js';
 import { screen } from '../screens.js';
 import { langOf, path, picker } from '../i18n.js';
 import villaScene from '../assets/scenes/path-to-chapel.jpg';
@@ -27,6 +28,14 @@ const schema = [{
   publisher: { '@id': `${SITE.url}/#org` },
   offers: PLANS.map((p) => ({ '@type': 'Offer', name: p.name, price: String(p.price), priceCurrency: 'EUR' })),
 }, { '@type': 'WebSite', name: 'Thiradesk', url: `${SITE.url}${to('/')}`, inLanguage: lang }];
+const film = FILMS[lang];
+if (film) schema.push({
+  '@type': 'VideoObject', name: L('Thiradesk in one minute', 'Το Thiradesk σε ένα λεπτό'), inLanguage: lang,
+  description: L('A QR code in every room, the guest app, a request reaching the owner\'s phone, online check-in with a passport scan and AADE declarations ready to submit.',
+    'Ένα QR σε κάθε δωμάτιο, η εφαρμογή επισκεπτών, ένα αίτημα που φτάνει στο κινητό του ιδιοκτήτη, online check-in με σάρωση διαβατηρίου και δηλώσεις ΑΑΔΕ έτοιμες για υποβολή.'),
+  thumbnailUrl: `${SITE.url}${film.widePoster}`, contentUrl: `${SITE.url}${film.wide}`, uploadDate: film.uploaded, duration: film.duration,
+  publisher: { '@id': `${SITE.url}/#org` },
+} as any);
 ---
 <Base title={L('Thiradesk: the guest app and front desk for villas and hotels', 'Thiradesk: εφαρμογή επισκεπτών και ρεσεψιόν για βίλες και ξενοδοχεία')}
   description={L('A QR code in every room: guests get Wi-Fi, house info, requests, room service, chat and online check-in in their own language. You get every request on your phone.',
@@ -64,6 +73,8 @@ const schema = [{
     </div>
   </div>
 </section>
+
+<Film lang={lang} />
 
 <section class="tour">
   <div class="wrap">
