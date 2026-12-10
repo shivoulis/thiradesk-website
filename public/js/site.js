@@ -96,6 +96,49 @@
     },
   }[LANG];
   var MESSAGES = TEXT;
+
+  // A small puzzle from the app (its /api/lead/challenge): find n so that SHA-256(salt + n) is the
+  // given hash. Solved in the background while the visitor types, so a script posting the form
+  // straight to the app has to do the same work each time. If it can't be fetched or solved, the
+  // message is still sent; the app keeps it aside for the team to check instead of losing it.
+  var endpoint = form.getAttribute('data-endpoint');
+  function hex(buf) {
+    var b = new Uint8Array(buf), out = '';
+    for (var i = 0; i < b.length; i++) out += (b[i] < 16 ? '0' : '') + b[i].toString(16);
+    return out;
+  }
+  function solve(c) {
+    if (!window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.resolve(null);
+    var enc = new TextEncoder(), BATCH = 400;
+    function from(start) {
+      if (start > c.max) return Promise.resolve(null);
+      var jobs = [];
+      for (var n = start; n < start + BATCH && n <= c.max; n++) {
+        jobs.push((function (k) { return crypto.subtle.digest('SHA-256', enc.encode(c.salt + k)).then(function (d) { return hex(d) === c.hash ? k : -1; }); }(n)));
+      }
+      return Promise.all(jobs).then(function (found) {
+        for (var i = 0; i < found.length; i++) if (found[i] >= 0) return found[i];
+        return from(start + BATCH);
+      });
+    }
+    return from(0);
+  }
+  function puzzle() {
+    return fetch(endpoint + '/challenge', { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (c) {
+        return solve(c).then(function (n) {
+          return n === null ? null : { pow_salt: c.salt, pow_hash: c.hash, pow_sig: c.sig, pow_n: String(n), expires: Number(c.salt.split('.')[1]) || 0 };
+        });
+      })
+      .catch(function () { return null; });
+  }
+  var solved = form.hasAttribute('data-preview') ? Promise.resolve(null) : puzzle();
+  // The answer, fetched again if the page was left open past the puzzle's hour; never waits long.
+  function answerFor() {
+    var wait = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 10000); });
+    return Promise.race([solved.then(function (p) { return p && p.expires > Date.now() + 60000 ? p : (solved = puzzle()); }), wait]);
+  }
   var FIELD_FOR = { name: 'name', email: 'email', business: 'business' };
 
   function showError(code) {
@@ -136,10 +179,13 @@
     errorBox.hidden = true;
     button.disabled = true;
     button.textContent = TEXT.sending;
-    fetch(form.getAttribute('data-endpoint'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data),
+    answerFor().then(function (p) {
+      if (p) ['pow_salt', 'pow_hash', 'pow_sig', 'pow_n'].forEach(function (k) { data[k] = p[k]; });
+      return fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
     }).then(function (res) {
       return res.json().catch(function () { return { ok: false, error: 'network' }; });
     }).then(function (res) {
