@@ -9,14 +9,15 @@ import Plans from '../components/Plans.astro';
 import Cta from '../components/Cta.astro';
 import Care from '../components/Care.astro';
 import { SITE, PLANS } from '../data/site.js';
+import { screen } from '../screens.js';
 import { langOf, path, picker } from '../i18n.js';
-import gHome from '../assets/screens/g-home.png';
-import gRequests from '../assets/screens/g-requests.png';
-import aInbox from '../assets/screens/a-inbox.png';
 import villaScene from '../assets/scenes/path-to-chapel.jpg';
 import hotelScene from '../assets/scenes/hotel-beach.jpg';
 
 const lang = langOf(Astro.url);
+const gHome = screen('g-home', lang);
+const gRequests = screen('g-requests', lang);
+const aInbox = screen('a-inbox', lang);
 const L = picker(lang);
 const to = (p: string) => path(lang, p);
 const schema = [{
