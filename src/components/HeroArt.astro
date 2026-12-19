@@ -20,10 +20,13 @@ const id = small ? 'g2' : 'g1';
       <path d="M20 320a300 300 0 0 0 600 0z" fill="#1F57A4"/>
     </g>
   </svg>
-  <Phone src={screen} alt="" class="phone-hero" eager />
-  <div class="ping">
-    <img src="/img/thiradesk-app-icon.svg" alt="" width="36" height="36">
-    <div><strong>{ping.title}</strong><span>{ping.text}</span></div>
-    <time>{el ? 'τώρα' : 'now'}</time>
+  <div class="hero-device">
+    <Phone src={screen} alt="" class="phone-hero" eager />
+    <!-- the request lands as a banner on the phone itself, centred on it, just below the camera pill -->
+    <div class="ping">
+      <img src="/img/thiradesk-app-icon.svg" alt="" width="36" height="36">
+      <div><strong>{ping.title}</strong><span>{ping.text}</span></div>
+      <time>{el ? 'τώρα' : 'now'}</time>
+    </div>
   </div>
 </div>
