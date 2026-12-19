@@ -136,7 +136,7 @@ figure { margin: 0; }
 .hero-art { position: relative; height: clamp(520px, 52vw, 660px); }
 .hero-art.small { height: clamp(440px, 42vw, 540px); }
 .hero-art.small .sun { width: min(500px, 108%); }
-.hero-art.small .phone-hero { width: clamp(210px, 19vw, 250px); }
+.hero-art.small .hero-device { width: clamp(210px, 19vw, 250px); }
 .sun { position: absolute; width: min(600px, 112%); left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .sun-gaps rect { fill: #000; }
 .horizon { display: none; }
@@ -159,9 +159,11 @@ figure { margin: 0; }
 .phone .key-up { left: -5.5px; top: 25%; height: 7%; border-radius: 2px 0 0 2px; }
 .phone .key-down { left: -5.5px; top: 34%; height: 7%; border-radius: 2px 0 0 2px; }
 .phone .key-power { right: -5.5px; top: 27%; height: 11%; border-radius: 0 2px 2px 0; background: linear-gradient(270deg, #77707f, #2d2933); }
-.phone-hero { position: absolute; left: 50%; top: 50%; width: clamp(230px, 22vw, 290px); transform: translate(-50%, -50%); }
+/* The phone and its request banner move together, centred on the sun. */
+.hero-device { position: absolute; left: 50%; top: 50%; width: clamp(230px, 22vw, 290px); transform: translate(-50%, -50%); }
+.phone-hero { width: 100%; }
 .ping {
-  position: absolute; z-index: 2; left: max(0px, calc(50% - 320px)); top: 24%; width: 330px; display: grid; grid-template-columns: 36px 1fr auto; gap: .75rem; align-items: start;
+  position: absolute; z-index: 2; left: 50%; top: 0; --bw: 122%; width: var(--bw); margin: 19% 0 0 calc(var(--bw) / -2); display: grid; grid-template-columns: 36px 1fr auto; gap: .75rem; align-items: start;
   padding: .85rem 1rem; border-radius: 18px; background: #fff; color: var(--ink);
   box-shadow: 0 20px 40px -18px rgba(15, 39, 66, .45), 0 2px 6px rgba(15, 39, 66, .12); font-size: .9rem; line-height: 1.35;
 }
@@ -183,8 +185,8 @@ figure { margin: 0; }
   .hero-copy h1 { max-width: 13ch; }
   .hero-art { height: 560px; margin-top: 1rem; }
   .sun { width: min(520px, 118%); }
-  .phone-hero { width: 230px; }
-  .ping { left: 0; top: auto; bottom: 18px; width: min(300px, 82%); }
+  .hero-device { width: 230px; }
+  .ping { --bw: min(138%, calc(100vw - 40px)); font-size: .85rem; padding: .7rem .85rem; gap: .6rem; }
 }
 
 /* ---------- shared section heads ---------- */
@@ -245,11 +247,13 @@ figure { margin: 0; }
 .desk { padding: var(--section) 0; background: var(--ink); color: var(--night-text); }
 .desk a { color: var(--night-sea); }
 .desk .section-head p { color: var(--night-muted); }
-.desk-shots { position: relative; margin-bottom: clamp(56px, 8vw, 96px); padding-right: clamp(0px, 9vw, 120px); }
+/* The phone stands beside the computer screen with only its rim over the frame's edge, so it hides
+   none of the panel. --pw is the phone's width; the screen keeps the rest of the row. */
+.desk-shots { --pw: clamp(170px, 21vw, 270px); position: relative; margin-bottom: clamp(56px, 8vw, 96px); padding-right: calc(var(--pw) - 14px); }
 .screen { border-radius: 16px; padding: 8px; background: #1C3554; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6); }
 .screen-bar { display: none; }
 .screen img { border-radius: 10px; width: 100%; height: auto; }
-.phone-desk { position: absolute; right: 0; bottom: -40px; width: clamp(170px, 21vw, 270px); }
+.phone-desk { position: absolute; right: 0; bottom: -40px; width: var(--pw); }
 .perks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px var(--gap); }
 .perks li { border-top: 1px solid rgba(244, 240, 233, .18); padding-top: 1.25rem; }
 .perks h3 { margin: .9rem 0 .5rem; font-size: 1.15rem; }
@@ -258,8 +262,9 @@ figure { margin: 0; }
 @media (max-width: 1020px) { .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
   .perks { grid-template-columns: 1fr; gap: 28px; }
-  .desk-shots { padding-right: 0; padding-bottom: 150px; }
-  .phone-desk { bottom: 0; right: 8px; width: 160px; }
+  /* phones: the phone sits under the screen, overlapping only the frame's bottom edge */
+  .desk-shots { padding-right: 0; }
+  .phone-desk { position: relative; right: auto; bottom: auto; width: 200px; margin: -14px auto 0; }
 }
 
 /* ---------- Greece ---------- */
