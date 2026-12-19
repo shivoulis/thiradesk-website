@@ -142,9 +142,11 @@ figure { margin: 0; }
 .horizon { display: none; }
 /* A phone, drawn in CSS around a real screen: metal rim (gradient border), black bezel, the camera
    pill and side buttons. Everything is in % of the phone's width, so it looks the same at any size.
-   (Margins in % are measured from the width, which is why the pill uses margin-top.) */
+   (Margins in % are measured from the width, which is why the pill uses margin-top.) The bezel is the
+   screen's margin, not the phone's padding: padding in % would be taken from the phone's container (a
+   grid column, a band), and a phone narrower than its container would get a thick bezel. */
 .phone {
-  position: relative; width: 300px; max-width: 100%; padding: 3.4%;
+  position: relative; width: 300px; max-width: 100%;
   border: 2.5px solid transparent; border-radius: 17% / 7.7%;
   background:
     linear-gradient(#060609, #060609) padding-box,
@@ -152,7 +154,7 @@ figure { margin: 0; }
   box-shadow: inset 0 0 0 1.5px #1c1922, 0 0 0 .5px rgba(0, 0, 0, .5),
     0 46px 50px -38px rgba(15, 39, 66, .55), 0 18px 30px -18px rgba(15, 39, 66, .35);
 }
-.phone img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 891; object-fit: cover; object-position: top; border-radius: 14.5% / 6.4%; background: var(--white); }
+.phone img { display: block; width: 93.2%; margin: 3.4%; height: auto; aspect-ratio: 390 / 891; object-fit: cover; object-position: top; border-radius: 14.5% / 6.4%; background: var(--white); }
 .phone .island { position: absolute; left: 50%; top: 0; margin-top: 5.6%; transform: translateX(-50%); width: 27%; aspect-ratio: 110 / 31; border-radius: 999px; background: #000; box-shadow: inset 0 0 0 1px #111; }
 .phone .key { position: absolute; width: 3px; background: linear-gradient(90deg, #77707f, #2d2933); }
 .phone .key-action { left: -5.5px; top: 17%; height: 3.8%; border-radius: 2px 0 0 2px; }
@@ -264,7 +266,8 @@ figure { margin: 0; }
   .perks { grid-template-columns: 1fr; gap: 28px; }
   /* phones: the phone sits under the screen, overlapping only the frame's bottom edge */
   .desk-shots { padding-right: 0; }
-  .phone-desk { position: relative; right: auto; bottom: auto; width: 200px; margin: -14px auto 0; }
+  .desk-shots { --pw: 200px; }
+  .phone-desk { position: relative; right: auto; bottom: auto; margin: -14px auto 0; }
 }
 
 /* ---------- Greece ---------- */
